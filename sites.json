@@ -1,0 +1,46 @@
+{
+  "owner": "sinh11366",
+  "hubTitle": "Trung Tâm Website & Bài Giảng HTML 4D",
+  "updatedAt": "2026-12-23",
+  "sites": [
+    {
+      "id": "day-thi-be-trai-va-be-gai",
+      "title": "Nuôi Dạy Con Tuổi Dậy Thì (Bé Trai & Bé Gái)",
+      "description": "Bài giảng tương tác HTML 4D gồm 12 chuyên đề riêng biệt cho Bé Trai & Bé Gái: sơ đồ não bộ, dòng thời gian 8–18 tuổi, thẻ lật 3D, 6 kịch bản trò chuyện, quiz 8 tình huống và checklist tự lưu.",
+      "category": "Giáo dục gia đình",
+      "badge": "12 Chuyên đề · 4D",
+      "icon": "👨‍👩‍👧‍👦",
+      "color": "#818cf8",
+      "url": "https://sinh11366.github.io/bai-giang-4d/day-thi-be-trai-va-be-gai/",
+      "relativeUrl": "./day-thi-be-trai-va-be-gai/",
+      "status": "Đang hoạt động",
+      "featured": true
+    },
+    {
+      "id": "tao-bai-giang",
+      "title": "Ứng Dụng Tạo Bài Giảng HTML 4D",
+      "description": "Chỉ cần nhập chủ đề để tạo bài giảng HTML 4D hoàn chỉnh ngay trên trình duyệt: xem trước trực tiếp, tải file .html dùng offline, sinh Prompt AI chuẩn hoặc kết nối Gemini API để AI tự viết trọn bộ nội dung.",
+      "category": "Công cụ tạo bài giảng",
+      "badge": "Web App · Offline & AI",
+      "icon": "⚡",
+      "color": "#2dd4bf",
+      "url": "https://sinh11366.github.io/bai-giang-4d/tao-bai-giang/",
+      "relativeUrl": "./tao-bai-giang/",
+      "status": "Đang hoạt động",
+      "featured": true
+    },
+    {
+      "id": "gia-su-ai-lop-6",
+      "title": "Gia Sư Trợ Lý AI Lớp 6",
+      "description": "Học tập thông minh theo chuẩn SGK Mới (Kết nối tri thức, Cánh diều, Chân trời sáng tạo) — repository đang hoạt động trên cùng tài khoản GitHub.",
+      "category": "Học tập phổ thông",
+      "badge": "Live Repo",
+      "icon": "🎓",
+      "color": "#38bdf8",
+      "url": "https://sinh11366.github.io/gia-su-ai-lop-6/",
+      "relativeUrl": "https://sinh11366.github.io/gia-su-ai-lop-6/",
+      "status": "Đang hoạt động",
+      "external": true
+    }
+  ]
+}
