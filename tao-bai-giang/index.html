@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ứng Dụng Tạo Bài Giảng HTML 4D — Nhập Chủ Đề Là Có Ngay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --bg: #070b16;
+      --surface: rgba(18, 28, 52, 0.85);
+      --surface-2: rgba(27, 40, 72, 0.9);
+      --border: rgba(148, 163, 184, 0.18);
+      --text-0: #f8fafc;
+      --text-1: #cbd5e1;
+      --text-2: #94a3b8;
+      --accent: #818cf8;
+      --accent-2: #2dd4bf;
+      --accent-soft: rgba(129, 140, 248, 0.15);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f7fc;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-2: #f8fafc;
+      --border: rgba(15, 23, 42, 0.12);
+      --text-0: #0f172a;
+      --text-1: #334155;
+      --text-2: #64748b;
+      --accent: #4f46e5;
+      --accent-2: #0d9488;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(ellipse 80% 50% at 12% 0%, var(--accent-soft), transparent 60%),
+        var(--bg);
+      color: var(--text-0);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge-4d {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .brand h1 { font-size: 1rem; font-weight: 800; }
+    .brand span { font-size: 0.74rem; color: var(--text-2); display: block; }
+    .btn {
+      padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-0);
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      font-family: inherit; transition: all 0.2s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; border: none; box-shadow: 0 8px 22px rgba(99, 102, 241, 0.3);
+    }
+    .btn-ok { background: #059669; color: #fff; border: none; }
+    .layout {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 18px;
+      padding: 18px 20px 32px;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label { font-size: 0.8rem; font-weight: 700; color: var(--text-1); display: block; margin-bottom: 5px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-0);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .palettes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .pal-btn {
+      padding: 8px 6px; border-radius: 10px; border: 2px solid var(--border);
+      cursor: pointer; font-size: 0.72rem; font-weight: 700; color: #fff;
+      text-align: center; transition: transform 0.15s ease;
+    }
+    .pal-btn.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); transform: scale(1.03); }
+    .hint { font-size: 0.75rem; color: var(--text-2); line-height: 1.4; }
+    .divider { height: 1px; background: var(--border); margin: 2px 0; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      padding: 7px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); cursor: pointer;
+    }
+    .tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .preview-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 76vh;
+    }
+    .preview-bar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    iframe#preview-frame {
+      width: 100%;
+      flex: 1;
+      border: none;
+      min-height: 68vh;
+      background: #070b16;
+    }
+    #prompt-box {
+      display: none;
+      padding: 16px;
+      flex: 1;
+    }
+    #prompt-output {
+      width: 100%;
+      height: 64vh;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .status-msg {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      font-size: 0.8rem;
+      color: var(--text-1);
+      display: none;
+    }
+    .status-msg.show { display: block; }
+    .api-box {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: rgba(148, 163, 184, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .preview-shell { min-height: 65vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="badge-4d">4D</div>
+      <div>
+        <h1>Ứng Dụng Tạo Bài Giảng HTML 4D</h1>
+        <span>Chỉ cần nhập chủ đề → Xem trước → Tải file .html hoặc nhờ AI xuất bản lên GitHub</span>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn" href="../">← Về Trang Chủ Hub</a>
+      <button class="btn" id="btn-theme">☀️ Sáng/Tối</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- FORM PANEL -->
+    <section class="panel">
+      <div>
+        <label for="topic">1. Chủ đề bài giảng *</label>
+        <input id="topic" type="text" placeholder="Ví dụ: Kỹ năng quản lý tài chính cá nhân cho sinh viên" value="Kỹ năng quản lý tài chính cá nhân cho người mới" />
+      </div>
+
+      <div>
+        <label for="subtitle">Phụ đề ngắn</label>
+        <input id="subtitle" type="text" placeholder="Ví dụ: Lộ trình thực chiến từ 0 đến tự chủ" value="Lộ trình 4 bước từ kiểm soát chi tiêu đến đầu tư an toàn" />
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="audience">Đối tượng học viên</label>
+          <input id="audience" type="text" placeholder="Phụ huynh, học sinh..." value="Người mới bắt đầu / Sinh viên" />
+        </div>
+        <div>
+          <label for="tone">Phong cách giảng dạy</label>
+          <select id="tone">
+            <option value="Gần gũi, thực chiến, dễ hiểu">Gần gũi, thực chiến</option>
+            <option value="Chuyên nghiệp, khoa học, súc tích">Chuyên nghiệp, khoa học</option>
+            <option value="Vui nhộn, sinh động, nhiều ví dụ">Vui nhộn, sinh động</option>
+            <option value="Cảm hứng, kể chuyện (storytelling)">Cảm hứng, kể chuyện</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label>Bảng màu chủ đạo</label>
+        <div class="palettes" id="palettes">
+          <button type="button" class="pal-btn active" data-a="#818cf8" data-b="#2dd4bf" style="background:linear-gradient(135deg,#818cf8,#2dd4bf);">Tím Ngọc</button>
+          <button type="button" class="pal-btn" data-a="#38bdf8" data-b="#6366f1" style="background:linear-gradient(135deg,#38bdf8,#6366f1);">Xanh Biển</button>
+          <button type="button" class="pal-btn" data-a="#fb7185" data-b="#c084fc" style="background:linear-gradient(135deg,#fb7185,#c084fc);">Hồng Tím</button>
+          <button type="button" class="pal-btn" data-a="#34d399" data-b="#f59e0b" style="background:linear-gradient(135deg,#34d399,#f59e0b);">Lục Vàng</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="sections">2. Các ý chính / Chuyên đề (mỗi dòng 1 ý, có thể để trống để tự sinh)</label>
+        <textarea id="sections">Tư duy nền tảng &amp; lý do cần bắt đầu sớm
+Quy tắc chia ngân sách 50 / 30 / 20 thực tế
+Thiết lập quỹ khẩn cấp &amp; tránh bẫy nợ tiêu dùng
+Chiến lược tiết kiệm tự động &amp; tích lũy dài hạn
+Sai lầm phổ biến và cách khắc phục ngay
+Kế hoạch hành động 30 ngày đầu tiên</textarea>
+      </div>
+
+      <div class="row-2">
+        <button class="btn btn-primary" id="btn-generate">⚡ Tạo khung HTML 4D</button>
+        <button class="btn btn-ok" id="btn-download">💾 Tải file .html</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- OPTIONAL GEMINI AI AUTO-AUTHOR -->
+      <div class="api-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.82rem;">✨ Tùy chọn AI tự viết nội dung đầy đủ (Gemini API)</strong>
+        </div>
+        <input id="gemini-key" type="password" placeholder="Dán Gemini API key cá nhân (chỉ lưu trên máy bạn)" autocomplete="off" />
+        <p class="hint">Key chỉ được lưu cục bộ trong trình duyệt (localStorage) và gọi trực tiếp tới Google Gemini API — không gửi về bất kỳ máy chủ nào khác.</p>
+        <button class="btn btn-primary" id="btn-ai-gen">🤖 Dùng Gemini AI tự soạn trọn bộ bài giảng 4D</button>
+      </div>
+
+      <div class="status-msg" id="status"></div>
+    </section>
+
+    <!-- PREVIEW & PROMPT PANEL -->
+    <section class="preview-shell">
+      <div class="preview-bar">
+        <div class="tabs">
+          <button class="tab active" data-view="preview">👁️ Xem trước trực tiếp</button>
+          <button class="tab" data-view="prompt">📋 Prompt tạo bài giảng bằng AI</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="btn-open-tab">↗️ Mở tab mới</button>
+          <button class="btn" id="btn-copy-prompt">📋 Copy Prompt</button>
+        </div>
+      </div>
+
+      <iframe id="preview-frame" title="Xem trước bài giảng HTML 4D"></iframe>
+      <div id="prompt-box">
+        <p class="hint" style="margin-bottom:8px;">
+          Sao chép Prompt bên dưới và gửi thẳng cho <strong>Antigravity</strong> (kèm câu <em>"và xuất bản lên GitHub Pages giúp tôi"</em>) hoặc Gemini / ChatGPT để nhận một bài giảng 12 chuyên đề chuyên sâu hoàn chỉnh!
+        </p>
+        <textarea id="prompt-output" readonly></textarea>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let accentA = "#818cf8";
+    let accentB = "#2dd4bf";
+    let lastHtml = "";
+
+    const $ = id => document.getElementById(id);
+
+    function setStatus(msg) {
+      const el = $("status");
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    function slugify(str) {
+      return (str || "bai-giang-4d")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d").replace(/Đ/g, "D")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "bai-giang-4d";
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function buildPrompt() {
+      const topic = $("topic").value.trim() || "Chủ đề chưa nhập";
+      const sub = $("subtitle").value.trim();
+      const aud = $("audience").value.trim() || "Người học phổ thông";
+      const tone = $("tone").value;
+      const secs = $("sections").value.trim();
+      return `Hãy tạo cho tôi một bài giảng tương tác dạng 1 file HTML độc lập phong cách HTML 4D (giao diện hiện đại, mở offline trực tiếp bằng trình duyệt) theo cấu trúc sau:
+
+• Chủ đề: ${topic}
+• Phụ đề: ${sub || "(tự đề xuất phụ đề hấp dẫn)"}
+• Đối tượng người học: ${aud}
+• Phong cách: ${tone}
+• Bảng màu chủ đạo: ${accentA} → ${accentB} (hỗ trợ cả Dark & Light mode)
+${secs ? `• Các chuyên đề mong muốn:\n${secs.split("\n").map(l => "  - " + l.trim()).join("\n")}` : "• Tự thiết kế 10–12 chuyên đề logic từ cơ bản đến thực hành"}
+
+Yêu cầu kỹ thuật & tương tác 4D bắt buộc:
+1. 1 file HTML duy nhất (HTML + CSS + JS inline), tiếng Việt chuẩn, responsive đẹp trên máy tính & điện thoại.
+2. Thanh điều hướng đầu trang có: Mục lục trượt (TOC Drawer), Chuyển chế độ Cuộn dọc / Thuyết trình Slide (phím ←/→), Đọc giọng nói tiếng Việt (Web Speech API), Đổi Sáng/Tối và In/Xuất PDF.
+3. Hiệu ứng nền canvas nhẹ, thẻ 3D tilt, sơ đồ SVG trực quan minh họa cốt lõi.
+4. Có các khối tương tác: thẻ lật 3D (Flashcards), bảng so sánh/lọc theo tab, câu hỏi tình huống (Quiz có chấm điểm & giải thích tức thì), Checklist hành động tự lưu localStorage và ô Ghi chú.
+5. Nếu bạn đang trong Antigravity đã kết nối GitHub: sau khi tạo file xong hãy xuất bản vào repo bai-giang-4d, cập nhật sites.json và gửi link GitHub Pages trực tiếp để tôi bấm mở ngay.`;
+    }
+
+    function compileLectureHTML(data) {
+      const accent = data.accent || accentA;
+      const accent2 = data.accent2 || accentB;
+      const title = esc(data.title);
+      const subtitle = esc(data.subtitle);
+      const audience = esc(data.audience);
+      const slides = data.slides || [];
+      const flashcards = data.flashcards || [];
+      const quiz = data.quiz || [];
+      const checklist = data.checklist || [];
+
+      const slidesHtml = slides.map((s, idx) => `
+        <section class="slide ${idx === 0 ? "active-slide" : ""}" id="s-${idx + 1}" data-title="${esc(s.title)}">
+          <span class="kicker">${esc(s.kicker || ("Chuyên đề " + String(idx + 1).padStart(2, "0")))}</span>
+          <h2>${esc(s.title)}</h2>
+          <p class="lead">${esc(s.lead || "")}</p>
+          <div class="grid">
+            ${(s.cards || []).map(c => `
+              <div class="card tilt">
+                <div class="icon">${esc(c.icon || "✨")}</div>
+                <h3>${esc(c.heading)}</h3>
+                <p>${esc(c.body)}</p>
+              </div>`).join("")}
+          </div>
+          ${s.callout ? `<div class="callout"><strong>💡 Ghi nhớ:</strong> ${esc(s.callout)}</div>` : ""}
+        </section>`).join("");
+
+      const flashHtml = flashcards.length ? `
+        <section class="slide" id="s-flash" data-title="Thẻ lật 3D ôn tập">
+          <span class="kicker">🔄 Thẻ lật 3D</span>
+          <h2>Ôn Tập Nhanh — Chạm Để Lật Thẻ</h2>
+          <div class="grid grid-3">
+            ${flashcards.map(f => `
+              <div class="flip" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                  <div class="face front"><strong>${esc(f.front)}</strong><span>👆 Chạm để xem đáp án</span></div>
+                  <div class="face back"><p>${esc(f.back)}</p></div>
+                </div>
+              </div>`).join("")}
+          </div>
+        </section>` : "";
+
+      const quizJson = JSON.stringify(quiz).replace(/</g, "\\u003c");
+      const checkJson = JSON.stringify(checklist).replace(/</g, "\\u003c");
+      const storageKey = "lecture4d_" + slugify(data.title);
+
+      return `<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-mode="scroll">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${title} — Bài Giảng HTML 4D</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--font:"Be Vietnam Pro",system-ui,sans-serif;--bg:#070b16;--surface:rgba(18,28,52,.78);--card:rgba(28,42,76,.88);--border:rgba(148,163,184,.18);--t0:#f8fafc;--t1:#cbd5e1;--t2:#94a3b8;--a:${accent};--b:${accent2};--as:${accent}26;--ok:#34d399;--bad:#f87171}
+html[data-theme="light"]{--bg:#f5f7fc;--surface:rgba(255,255,255,.92);--card:#fff;--border:rgba(15,23,42,.12);--t0:#0f172a;--t1:#334155;--t2:#64748b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:radial-gradient(ellipse 80% 50% at 15% 0%,var(--as),transparent 60%),var(--bg);color:var(--t0);line-height:1.65;min-height:100vh}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:99}
+header{position:fixed;top:3px;left:0;right:0;height:62px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:var(--surface);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);z-index:90;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.92rem;min-width:0}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));flex-shrink:0}
+.btn{padding:7px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--t0);font-weight:700;font-size:.78rem;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--a)}
+.btn-p{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:none}
+main{max-width:1100px;margin:0 auto;padding:86px 16px 90px}
+.slide{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:34px 26px;margin-bottom:34px;position:relative;overflow:hidden;box-shadow:0 20px 55px rgba(0,0,0,.28)}
+.slide::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--a),var(--b),transparent)}
+html[data-mode="present"] .slide{display:none}
+html[data-mode="present"] .slide.active-slide{display:block}
+.kicker{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--as);color:var(--a);font-size:.74rem;font-weight:800;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;line-height:1.15;margin-bottom:14px}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;margin-bottom:10px}
+.grad{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--t1);font-size:1.02rem;max-width:760px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{border-color:var(--a)}
+.icon{font-size:1.5rem;margin-bottom:10px}
+.card h3{font-size:1.02rem;margin-bottom:6px}
+.card p{font-size:.9rem;color:var(--t1)}
+.callout{margin-top:18px;padding:15px 18px;border-radius:12px;border-left:4px solid var(--a);background:var(--as);font-size:.92rem}
+.flip{perspective:1000px;height:185px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center}
+.face span{font-size:.76rem;color:var(--t2)}
+.face.back{transform:rotateY(180deg);border-color:var(--a);background:var(--as)}
+.q-opt{display:block;width:100%;text-align:left;padding:12px 15px;margin-top:8px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--t0);cursor:pointer;font-family:inherit;font-size:.9rem}
+.q-opt.correct{border-color:var(--ok);background:rgba(52,211,153,.16)}
+.q-opt.wrong{border-color:var(--bad);background:rgba(248,113,113,.16)}
+.check-item{display:flex;gap:10px;align-items:flex-start;padding:9px;border-radius:10px;cursor:pointer}
+.check-item input{width:18px;height:18px;accent-color:var(--a);margin-top:3px}
+.check-item.done span{text-decoration:line-through;color:var(--t2)}
+.dock{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(14px);z-index:90}
+.toc{position:fixed;top:0;left:0;bottom:0;width:300px;background:var(--surface);border-right:1px solid var(--border);z-index:120;transform:translateX(-100%);transition:transform .28s;padding:18px;overflow-y:auto}
+.toc.open{transform:translateX(0)}
+.toc button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:10px;border:none;background:none;color:var(--t1);cursor:pointer;font-family:inherit;margin-top:4px}
+.toc button:hover{background:var(--as);color:var(--a)}
+@media print{header,.dock,.toc,#bar{display:none!important}main{padding:0}.slide{display:block!important;box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header>
+  <div class="brand">
+    <button class="btn" onclick="document.getElementById('toc').classList.toggle('open')">☰</button>
+    <div class="logo">4D</div>
+    <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${title}</span>
+  </div>
+  <div style="display:flex;gap:6px">
+    <button class="btn" id="bMode" onclick="toggleMode()">🎞️ Slide</button>
+    <button class="btn" onclick="speakNow()">🔊</button>
+    <button class="btn" onclick="toggleTheme()">☀️</button>
+    <button class="btn" onclick="window.print()">🖨️</button>
+  </div>
+</header>
+<aside class="toc" id="toc">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <strong>📚 Mục lục</strong>
+    <button class="btn" onclick="document.getElementById('toc').classList.remove('open')">✕</button>
+  </div>
+  <div id="tocList"></div>
+</aside>
+<main>
+  <section class="slide active-slide" id="s-hero" data-title="Trang bìa">
+    <span class="kicker">✨ Bài giảng tương tác HTML 4D</span>
+    <h1><span class="grad">${title}</span></h1>
+    <p class="lead">${subtitle}</p>
+    <p style="font-size:.9rem;color:var(--t2);margin-bottom:22px">Đối tượng: <strong>${audience}</strong> · Hỗ trợ đọc dọc, trình chiếu Slide, thẻ lật 3D, Quiz &amp; Checklist tự lưu.</p>
+    <button class="btn btn-p" onclick="go(1)">🚀 Bắt đầu học ngay</button>
+  </section>
+  ${slidesHtml}
+  ${flashHtml}
+  <section class="slide" id="s-quiz" data-title="Câu hỏi thực hành">
+    <span class="kicker">🎮 Thực hành nhanh</span>
+    <h2>Kiểm Tra Hiểu Biết</h2>
+    <div id="quizBox"></div>
+  </section>
+  <section class="slide" id="s-check" data-title="Checklist hành động">
+    <span class="kicker">✅ Hành động ngay</span>
+    <h2>Checklist Áp Dụng &amp; Ghi Chú Cá Nhân</h2>
+    <div id="checkBox" class="card" style="margin-bottom:14px"></div>
+    <textarea id="notes" placeholder="Ghi chú riêng của bạn (tự động lưu)..." style="width:100%;min-height:110px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--t0);padding:12px;font-family:inherit"></textarea>
+  </section>
+</main>
+<nav class="dock">
+  <button class="btn" onclick="go(cur-1)">← Trước</button>
+  <span id="cnt" style="font-size:.8rem;font-weight:800;min-width:56px;text-align:center">01 / 01</span>
+  <button class="btn" onclick="go(cur+1)">Tiếp →</button>
+</nav>
+<script>
+const LS=${JSON.stringify(storageKey)};
+const saved=(()=>{try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch{return{}}})();
+const save=p=>{Object.assign(saved,p);try{localStorage.setItem(LS,JSON.stringify(saved))}catch{}};
+const slides=[...document.querySelectorAll('.slide')];let cur=0,mode='scroll';
+const tocList=document.getElementById('tocList');
+slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+(s.dataset.title||'Slide');b.onclick=()=>{document.getElementById('toc').classList.remove('open');go(i)};tocList.appendChild(b)});
+function upd(){document.getElementById('cnt').textContent=String(cur+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');if(mode==='present')document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%'}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,idx)=>s.classList.toggle('active-slide',idx===cur));if(mode==='present')window.scrollTo({top:0});else slides[cur].scrollIntoView({behavior:'smooth',block:'start'});upd()}
+function toggleMode(){mode=mode==='scroll'?'present':'scroll';document.documentElement.dataset.mode=mode;document.getElementById('bMode').textContent=mode==='present'?'📜 Đọc dọc':'🎞️ Slide';go(cur)}
+function toggleTheme(){const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;save({theme:n})}
+if(saved.theme)document.documentElement.dataset.theme=saved.theme;
+window.addEventListener('scroll',()=>{if(mode!=='scroll')return;const m=document.documentElement.scrollHeight-innerHeight;document.getElementById('bar').style.width=(m>0?scrollY/m*100:0)+'%'});
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+function speakNow(){if(!('speechSynthesis'in window))return;if(speechSynthesis.speaking){speechSynthesis.cancel();return}const u=new SpeechSynthesisUtterance(slides[cur].innerText.slice(0,1500));u.lang='vi-VN';speechSynthesis.speak(u)}
+const QUIZ=${quizJson};const qb=document.getElementById('quizBox');
+if(QUIZ.length){qb.innerHTML=QUIZ.map((q,qi)=>'<div class="card" style="margin-bottom:14px"><h3>'+(qi+1)+'. '+q.q+'</h3>'+q.opts.map((o,oi)=>'<button class="q-opt" onclick="ans('+qi+','+oi+','+q.ans+',this)">'+o+'</button>').join('')+'<p id="ex-'+qi+'" style="display:none;margin-top:10px;font-size:.88rem;color:var(--ok)">💡 '+q.explain+'</p></div>').join('');}else{qb.innerHTML='<p class="lead">Chưa có câu hỏi — hãy dùng chế độ Gemini AI hoặc gửi Prompt cho Antigravity để bổ sung quiz chuyên sâu.</p>'}
+window.ans=(qi,oi,a,el)=>{const p=el.parentElement;p.querySelectorAll('.q-opt').forEach((b,i)=>{b.disabled=true;if(i===a)b.classList.add('correct');else if(i===oi)b.classList.add('wrong')});document.getElementById('ex-'+qi).style.display='block'};
+const CH=${checkJson};const cb=document.getElementById('checkBox');const cm=saved.ch||{};
+cb.innerHTML=CH.map((t,i)=>'<label class="check-item '+(cm[i]?'done':'')+'"><input type="checkbox" '+(cm[i]?'checked':'')+' onchange="togC('+i+',this)"/><span>'+t+'</span></label>').join('');
+window.togC=(i,el)=>{cm[i]=el.checked;el.closest('.check-item').classList.toggle('done',el.checked);save({ch:cm})};
+const nEl=document.getElementById('notes');nEl.value=saved.notes||'';nEl.addEventListener('input',()=>save({notes:nEl.value}));
+upd();
+<\/script>
+</body>
+</html>`;
+    }
+
+    function buildOfflineData() {
+      const topic = $("topic").value.trim() || "Bài giảng mới";
+      const subtitle = $("subtitle").value.trim() || `Cẩm nang tương tác HTML 4D dành cho ${$("audience").value.trim() || "người học"}`;
+      const audience = $("audience").value.trim() || "Người học phổ thông";
+      const rawLines = $("sections").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const lines = rawLines.length ? rawLines : [
+        `Tổng quan về ${topic}`,
+        `Nguyên tắc cốt lõi cần nắm vững`,
+        `Quy trình áp dụng từng bước`,
+        `Sai lầm phổ biến và cách phòng tránh`,
+        `Kế hoạch hành động 30 ngày`
+      ];
+
+      const icons = ["🧭", "⚡", "🧩", "🛡️", "🎯", "🚀", "💡", "📌"];
+      const slides = lines.map((line, i) => ({
+        kicker: `Chuyên đề ${String(i + 1).padStart(2, "0")} / ${String(lines.length).padStart(2, "0")}`,
+        title: line,
+        lead: `Phần này giúp ${audience.toLowerCase()} hiểu rõ và áp dụng ngay nội dung “${line}” trong chủ đề ${topic}.`,
+        cards: [
+          { icon: icons[i % icons.length], heading: "Bản chất cốt lõi", body: `Xác định mục tiêu rõ ràng và hiểu vì sao “${line}” tạo ra khác biệt lớn nhất khi thực hành.` },
+          { icon: "🛠️", heading: "Cách làm cụ thể", body: `Chia nhỏ thành 1–2 hành động dễ lặp lại mỗi ngày để tạo thói quen bền vững.` },
+          { icon: "⚠️", heading: "Lưu ý quan trọng", body: `Tránh vội vàng hoặc bỏ qua bước đo lường kết quả — hãy điều chỉnh linh hoạt theo hoàn cảnh.` }
+        ],
+        callout: `Ghi lại 1 việc bạn sẽ làm ngay hôm nay cho phần “${line}”.`
+      }));
+
+      return {
+        title: topic,
+        subtitle,
+        audience,
+        accent: accentA,
+        accent2: accentB,
+        slides,
+        flashcards: lines.slice(0, 6).map(l => ({
+          front: `Điểm quan trọng nhất của “${l}” là gì?`,
+          back: `Hiểu đúng bản chất → Thực hành bước nhỏ mỗi ngày → Tự đánh giá và điều chỉnh để đạt kết quả bền vững.`
+        })),
+        quiz: [
+          {
+            q: `Khi bắt đầu học và áp dụng “${topic}”, bước nào hiệu quả nhất?`,
+            opts: ["Bỏ qua nền tảng, làm theo cảm tính", "Hiểu nguyên tắc cốt lõi và thực hành từ bước nhỏ đều đặn", "Chờ đủ hoàn hảo rồi mới bắt đầu"],
+            ans: 1,
+            explain: "Nền tảng vững kết hợp thói quen thực hành nhỏ mỗi ngày luôn tạo kết quả bền vững nhất."
+          }
+        ],
+        checklist: lines.map(l => `Thực hành xong chuyên đề: ${l}`)
+      };
+    }
+
+    function renderAll(data) {
+      lastHtml = compileLectureHTML(data);
+      $("preview-frame").srcdoc = lastHtml;
+      $("prompt-output").value = buildPrompt();
+    }
+
+    document.querySelectorAll(".pal-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".pal-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        accentA = btn.dataset.a;
+        accentB = btn.dataset.b;
+        renderAll(buildOfflineData());
+      };
+    });
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const isPrompt = tab.dataset.view === "prompt";
+        $("preview-frame").style.display = isPrompt ? "none" : "block";
+        $("prompt-box").style.display = isPrompt ? "block" : "none";
+        $("prompt-output").value = buildPrompt();
+      };
+    });
+
+    $("btn-generate").onclick = () => {
+      renderAll(buildOfflineData());
+      setStatus("✅ Đã tạo bài giảng HTML 4D! Bạn có thể xem trước bên phải hoặc bấm Tải file .html.");
+    };
+
+    $("btn-download").onclick = () => {
+      if (!lastHtml) renderAll(buildOfflineData());
+      const blob = new Blob([lastHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = slugify($("topic").value) + ".html";
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus("💾 Đã tải file " + slugify($("topic").value) + ".html");
+    };
+
+    $("btn-open-tab").onclick = () => {
+      if (!lastHtml) renderAll(buildOfflineData());
+      const blob = new Blob([lastHtml], { type: "text/html;charset=utf-8" });
+      window.open(URL.createObjectURL(blob), "_blank");
+    };
+
+    $("btn-copy-prompt").onclick = () => {
+      $("prompt-output").value = buildPrompt();
+      navigator.clipboard?.writeText($("prompt-output").value);
+      setStatus("📋 Đã sao chép Prompt chuẩn! Dán vào Antigravity để tạo bản chuyên sâu và xuất bản GitHub Pages.");
+    };
+
+    const keyEl = $("gemini-key");
+    keyEl.value = localStorage.getItem("gen4d_gemini_key") || "";
+    keyEl.addEventListener("change", () => localStorage.setItem("gen4d_gemini_key", keyEl.value.trim()));
+
+    $("btn-ai-gen").onclick = async () => {
+      const apiKey = keyEl.value.trim();
+      if (!apiKey) {
+        setStatus("⚠️ Vui lòng dán Gemini API key cá nhân (hoặc dùng nút Tạo khung HTML 4D / Copy Prompt miễn phí).");
+        return;
+      }
+      localStorage.setItem("gen4d_gemini_key", apiKey);
+      $("btn-ai-gen").disabled = true;
+      setStatus("🤖 Đang nhờ Gemini AI biên soạn toàn bộ bài giảng...");
+      try {
+        const schemaPrompt = `Bạn là chuyên gia sư phạm. Trả về ĐÚNG 1 JSON hợp lệ (không kèm markdown) để dựng bài giảng HTML 4D tiếng Việt về chủ đề "${$("topic").value.trim()}" cho "${$("audience").value.trim()}", phong cách "${$("tone").value}". Các ý chính: ${$("sections").value.trim()}.
+Cấu trúc JSON:
+{"title":"...","subtitle":"...","audience":"...","slides":[{"kicker":"Chuyên đề 01","title":"...","lead":"...","cards":[{"icon":"emoji","heading":"...","body":"..."},{"icon":"emoji","heading":"...","body":"..."},{"icon":"emoji","heading":"...","body":"..."}],"callout":"..."}],"flashcards":[{"front":"...","back":"..."}],"quiz":[{"q":"...","opts":["A","B","C"],"ans":1,"explain":"..."}],"checklist":["..."]}
+Yêu cầu: 6 đến 8 slides sâu sắc, 6 flashcards, 5 câu quiz thực tế, 6 checklist.`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: schemaPrompt }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        if (!res.ok) throw new Error("API trả về mã " + res.status);
+        const json = await res.json();
+        const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const data = JSON.parse(raw);
+        data.accent = accentA;
+        data.accent2 = accentB;
+        renderAll(data);
+        setStatus("🎉 Gemini AI đã biên soạn xong trọn bộ bài giảng 4D! Hãy xem trước và tải file .html.");
+      } catch (err) {
+        setStatus("❌ Lỗi khi gọi Gemini API: " + err.message);
+      } finally {
+        $("btn-ai-gen").disabled = false;
+      }
+    };
+
+    const savedTheme = localStorage.getItem("gen4d_theme");
+    if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    $("btn-theme").onclick = () => {
+      const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = n;
+      localStorage.setItem("gen4d_theme", n);
+    };
+
+    renderAll(buildOfflineData());
+  </script>
+</body>
+</html>
