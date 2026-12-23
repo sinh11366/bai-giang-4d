@@ -1,0 +1,3515 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-track="all" data-mode="scroll">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuôi Dạy Con Tuổi Dậy Thì — Bài Giảng HTML 4D (Bé Trai &amp; Bé Gái)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — 4D ADAPTIVE THEME (DARK/LIGHT × TRACK)
+       ============================================================ */
+    :root {
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      /* Dark default palette */
+      --bg-0: #070b16;
+      --bg-1: #0d1426;
+      --bg-2: #121c34;
+      --surface: rgba(18, 28, 52, 0.72);
+      --surface-solid: #111b31;
+      --surface-elevated: rgba(25, 38, 70, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.3);
+      --text-0: #f8fafc;
+      --text-1: #cbd5e1;
+      --text-2: #94a3b8;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.3);
+
+      /* Semantic fixed accents */
+      --boy: #38bdf8;
+      --boy-strong: #0284c7;
+      --boy-soft: rgba(56, 189, 248, 0.14);
+      --girl: #fb7185;
+      --girl-strong: #e11d48;
+      --girl-soft: rgba(251, 113, 133, 0.14);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+
+      /* Dynamic track accent (default = all) */
+      --accent: #818cf8;
+      --accent-2: #2dd4bf;
+      --accent-soft: rgba(129, 140, 248, 0.15);
+      --accent-glow: rgba(129, 140, 248, 0.32);
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --header-h: 68px;
+      --max-w: 1180px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-track="boy"] {
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-glow: rgba(56, 189, 248, 0.34);
+    }
+
+    html[data-track="girl"] {
+      --accent: #fb7185;
+      --accent-2: #c084fc;
+      --accent-soft: rgba(251, 113, 133, 0.15);
+      --accent-glow: rgba(251, 113, 133, 0.34);
+    }
+
+    html[data-theme="light"] {
+      --bg-0: #f6f8fc;
+      --bg-1: #edf2fb;
+      --bg-2: #ffffff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-elevated: rgba(255, 255, 255, 0.96);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text-0: #0f172a;
+      --text-1: #334155;
+      --text-2: #64748b;
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.1);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --boy: #0284c7;
+      --boy-soft: rgba(2, 132, 199, 0.1);
+      --girl: #e11d48;
+      --girl-soft: rgba(225, 29, 72, 0.09);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.1);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.1);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+    }
+
+    html[data-theme="light"][data-track="all"] {
+      --accent: #4f46e5;
+      --accent-2: #0d9488;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-glow: rgba(79, 70, 229, 0.2);
+    }
+
+    html[data-theme="light"][data-track="boy"] {
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-glow: rgba(2, 132, 199, 0.22);
+    }
+
+    html[data-theme="light"][data-track="girl"] {
+      --accent: #e11d48;
+      --accent-2: #9333ea;
+      --accent-soft: rgba(225, 29, 72, 0.1);
+      --accent-glow: rgba(225, 29, 72, 0.22);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background: var(--bg-0);
+      color: var(--text-0);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 55% at 12% 0%, var(--accent-soft), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 88% 12%, rgba(45, 212, 191, 0.08), transparent 60%),
+        var(--bg-0);
+      color: var(--text-0);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background 0.45s ease, color 0.3s ease;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    /* ============================================================
+       TOP PROGRESS & HEADER
+       ============================================================ */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 120;
+      box-shadow: 0 0 12px var(--accent-glow);
+      transition: width 0.2s ease-out;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+      background: rgba(7, 11, 22, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html[data-theme="light"] .topbar {
+      background: rgba(246, 248, 252, 0.85);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 20px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Track switcher pills */
+    .track-switcher {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .track-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .track-btn:hover {
+      color: var(--text-0);
+    }
+
+    .track-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .track-btn[data-set-track="boy"].active {
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+    }
+
+    .track-btn[data-set-track="girl"].active {
+      background: linear-gradient(135deg, #f43f5e, #a855f7);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-1);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-0);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       TOC DRAWER
+       ============================================================ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.62);
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toc-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(350px, 88vw);
+      background: var(--surface-solid);
+      border-right: 1px solid var(--border-strong);
+      z-index: 160;
+      transform: translateX(-100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toc-drawer.open {
+      transform: translateX(0);
+    }
+
+    .toc-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toc-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .toc-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-align: left;
+      width: 100%;
+      color: var(--text-1);
+      transition: all 0.2s ease;
+    }
+
+    .toc-item:hover {
+      background: var(--accent-soft);
+      color: var(--text-0);
+    }
+
+    .toc-item.current {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toc-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .toc-item.current .toc-num {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .toc-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .toc-title {
+      font-size: 0.85rem;
+      line-height: 1.3;
+    }
+
+    .toc-tag {
+      font-size: 0.7rem;
+      color: var(--text-2);
+    }
+
+    .toc-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-2);
+    }
+
+    /* ============================================================
+       MAIN DECK & SLIDE LAYOUT
+       ============================================================ */
+    main {
+      position: relative;
+      z-index: 2;
+      padding-top: calc(var(--header-h) + 18px);
+      padding-bottom: 90px;
+    }
+
+    .slide {
+      max-width: var(--max-w);
+      margin: 0 auto 42px;
+      padding: 36px 28px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease, opacity 0.35s ease, border-color 0.35s ease;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+      opacity: 0.8;
+    }
+
+    .slide.track-boy::before {
+      background: linear-gradient(90deg, transparent, var(--boy), #6366f1, transparent);
+    }
+
+    .slide.track-girl::before {
+      background: linear-gradient(90deg, transparent, var(--girl), #c084fc, transparent);
+    }
+
+    /* Presentation Mode (single slide view) */
+    html[data-mode="present"] body {
+      overflow: hidden;
+    }
+
+    html[data-mode="present"] main {
+      height: 100vh;
+      padding-top: calc(var(--header-h) + 14px);
+      padding-bottom: 76px;
+      overflow-y: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    html[data-mode="present"] .slide {
+      display: none;
+      width: 100%;
+      margin: 0 auto 24px;
+      animation: slideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-mode="present"] .slide.active-slide {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Subtle track focus dimming when in scroll mode */
+    html[data-track="boy"] .slide.track-girl,
+    html[data-track="girl"] .slide.track-boy {
+      opacity: 0.58;
+      border-style: dashed;
+    }
+
+    html[data-track="boy"] .slide.track-girl:hover,
+    html[data-track="girl"] .slide.track-boy:hover {
+      opacity: 1;
+    }
+
+    /* Slide Header */
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .slide-kicker.boy {
+      background: var(--boy-soft);
+      color: var(--boy);
+    }
+
+    .slide-kicker.girl {
+      background: var(--girl-soft);
+      color: var(--girl);
+    }
+
+    .slide-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .slide h1 {
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .slide h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .slide h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gradient-boy {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gradient-girl {
+      background: linear-gradient(135deg, #fb7185, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: 1.04rem;
+      color: var(--text-1);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .muted {
+      color: var(--text-2);
+      font-size: 0.9rem;
+    }
+
+    .slide-num-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(148, 163, 184, 0.08);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       GRID & 3D TILT CARDS
+       ============================================================ */
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+      transition: border-color var(--transition), box-shadow var(--transition), transform 0.2s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card.boy-card {
+      border-color: rgba(56, 189, 248, 0.28);
+      background: linear-gradient(160deg, var(--boy-soft), var(--surface-elevated) 55%);
+    }
+
+    .card.girl-card {
+      border-color: rgba(251, 113, 133, 0.28);
+      background: linear-gradient(160deg, var(--girl-soft), var(--surface-elevated) 55%);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      background: var(--accent-soft);
+    }
+
+    .boy-card .card-icon { background: var(--boy-soft); }
+    .girl-card .card-icon { background: var(--girl-soft); }
+
+    .card p, .card li {
+      font-size: 0.91rem;
+      color: var(--text-1);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .clean-list li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 5px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .boy-card .clean-list li::before { color: var(--boy); }
+    .girl-card .clean-list li::before { color: var(--girl); }
+
+    /* Callout boxes */
+    .callout {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 0.93rem;
+      color: var(--text-0);
+    }
+
+    .callout.boy {
+      border-left-color: var(--boy);
+      background: var(--boy-soft);
+    }
+
+    .callout.girl {
+      border-left-color: var(--girl);
+      background: var(--girl-soft);
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .callout.ok {
+      border-left-color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 10px 26px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-boy {
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-boy:hover { transform: translateY(-2px); }
+
+    .btn-girl {
+      background: linear-gradient(135deg, #f43f5e, #a855f7);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(244, 63, 94, 0.3);
+    }
+
+    .btn-girl:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+      color: var(--text-0);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* ============================================================
+       SLIDE 1: HERO 4D
+       ============================================================ */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 26px 0;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-2);
+      margin-top: 4px;
+    }
+
+    .hero-orb-wrap {
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+      padding: 16px 0;
+    }
+
+    .hero-orb {
+      width: 280px;
+      height: 280px;
+      position: relative;
+      transform-style: preserve-3d;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(148, 163, 184, 0.28);
+      animation: spin 26s linear infinite;
+    }
+
+    .orbit-ring.ring-2 {
+      inset: 22px;
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.4) transparent rgba(251, 113, 133, 0.45) transparent;
+      animation: spin-rev 16s linear infinite;
+    }
+
+    .orbit-core {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.24), transparent 52%),
+        linear-gradient(135deg, rgba(56, 189, 248, 0.85), rgba(129, 140, 248, 0.85) 50%, rgba(251, 113, 133, 0.85));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 16px;
+      box-shadow: 0 20px 60px rgba(99, 102, 241, 0.4);
+    }
+
+    .orbit-core strong {
+      font-size: 1.8rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .orbit-core span {
+      font-size: 0.78rem;
+      opacity: 0.94;
+      margin-top: 6px;
+    }
+
+    .orbit-chip {
+      position: absolute;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    .orbit-chip.c1 { top: -4px; left: 50%; transform: translateX(-50%); color: var(--accent); }
+    .orbit-chip.c2 { bottom: 16px; left: -10px; color: var(--boy); border-color: rgba(56, 189, 248, 0.4); }
+    .orbit-chip.c3 { bottom: 16px; right: -10px; color: var(--girl); border-color: rgba(251, 113, 133, 0.4); }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spin-rev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+    .pillars-4d {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pillar {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .pillar-num {
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pillar strong { font-size: 0.85rem; display: block; }
+    .pillar span { font-size: 0.78rem; color: var(--text-2); }
+
+    /* ============================================================
+       SLIDE 3: 4D TIMELINE SLIDER (AGE 8 - 18)
+       ============================================================ */
+    .timeline-controls {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .age-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .age-big {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .age-stage-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    input[type="range"]#age-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .age-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-2);
+      margin-top: 6px;
+    }
+
+    .age-ticks button {
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .age-ticks button.current {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .metric-bar {
+      margin-top: 10px;
+    }
+
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-1);
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-fill.boy { background: linear-gradient(90deg, #38bdf8, #6366f1); }
+    .bar-fill.girl { background: linear-gradient(90deg, #fb7185, #c084fc); }
+    .bar-fill.brain { background: linear-gradient(90deg, #fbbf24, #f97316); }
+    .bar-fill.pfc { background: linear-gradient(90deg, #34d399, #14b8a6); }
+
+    /* ============================================================
+       TABS (COMPARISON & SCRIPTS)
+       ============================================================ */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-1);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-0);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare-table th {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-2);
+    }
+
+    .compare-table th.col-boy { color: var(--boy); }
+    .compare-table th.col-girl { color: var(--girl); }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    /* ============================================================
+       SLIDE 9: 3D FLIP CARDS
+       ============================================================ */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .flip-card {
+      perspective: 1100px;
+      height: 270px;
+      cursor: pointer;
+    }
+
+    .flip-card.hidden-card {
+      display: none;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-face.back {
+      transform: rotateY(180deg);
+      border-color: var(--accent);
+      background: linear-gradient(160deg, var(--accent-soft), var(--surface-solid) 65%);
+      overflow-y: auto;
+    }
+
+    .flip-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .flip-badge.boy { background: var(--boy-soft); color: var(--boy); }
+    .flip-badge.girl { background: var(--girl-soft); color: var(--girl); }
+    .flip-badge.all { background: var(--accent-soft); color: var(--accent); }
+
+    .flip-quote {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-0);
+      margin: 10px 0;
+    }
+
+    .flip-hint {
+      font-size: 0.75rem;
+      color: var(--text-2);
+    }
+
+    .flip-back-block {
+      font-size: 0.84rem;
+      line-height: 1.48;
+      margin-bottom: 8px;
+    }
+
+    .flip-back-block strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .txt-ok { color: var(--ok); }
+    .txt-danger { color: var(--danger); }
+    .txt-warn { color: var(--warn); }
+    .txt-boy { color: var(--boy); }
+    .txt-girl { color: var(--girl); }
+
+    /* ============================================================
+       SLIDE 10: SCRIPT DIALOGUE BOX
+       ============================================================ */
+    .script-panel {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .dialogue-bubble {
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin: 10px 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      border: 1px solid var(--border);
+    }
+
+    .dialogue-bubble.parent {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .dialogue-bubble.boy {
+      background: var(--boy-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .dialogue-bubble.girl {
+      background: var(--girl-soft);
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+
+    .dialogue-bubble.avoid {
+      background: var(--danger-soft);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .bubble-role {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* ============================================================
+       SLIDE 11: INTERACTIVE QUIZ SIMULATOR
+       ============================================================ */
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-score-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .quiz-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateX(4px);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--text-0);
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      opacity: 0.9;
+    }
+
+    .quiz-opt.suboptimal {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border-left: 4px solid var(--ok);
+      background: var(--ok-soft);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       SLIDE 12: CHECKLIST & NOTES
+       ============================================================ */
+    .check-group h4 {
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+      font-size: 0.88rem;
+      color: var(--text-1);
+    }
+
+    .check-item:hover {
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-2);
+    }
+
+    .progress-ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 120px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 14px;
+      font-size: 0.92rem;
+      resize: vertical;
+      margin-top: 10px;
+    }
+
+    .notes-area:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* ============================================================
+       BOTTOM FLOATING NAV DOCK
+       ============================================================ */
+    .bottom-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+
+    html[data-theme="light"] .bottom-dock {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .dock-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-1);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .dock-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .dock-counter {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-0);
+      padding: 0 8px;
+      min-width: 64px;
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--text-0);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pillars-4d { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brand-sub { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      main { padding-top: 122px; }
+      .track-switcher { order: 3; width: 100%; justify-content: center; }
+      .track-btn { flex: 1; justify-content: center; font-size: 0.74rem; padding: 6px 8px; }
+      .grid-2, .grid-3, .grid-4, .flip-grid, .hero-stats, .pillars-4d { grid-template-columns: 1fr; }
+      .slide { padding: 24px 18px; margin-left: 10px; margin-right: 10px; }
+      .hide-sm { display: none; }
+      .hero-orb { width: 220px; height: 220px; }
+      .orbit-core { width: 140px; height: 140px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ============================================================
+       PRINT / PDF MODE
+       ============================================================ */
+    @media print {
+      #bg-canvas, #progress-bar, .topbar, .bottom-dock, .toc-drawer, .drawer-backdrop, .toast, .no-print {
+        display: none !important;
+      }
+      html, body {
+        background: #fff !important;
+        color: #111827 !important;
+      }
+      main {
+        padding: 0 !important;
+      }
+      .slide {
+        display: block !important;
+        opacity: 1 !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #fff !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin-bottom: 18px !important;
+      }
+      .card, .quiz-card, .script-panel, .timeline-controls {
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .flip-card {
+        height: auto !important;
+        perspective: none !important;
+      }
+      .flip-inner {
+        transform: none !important;
+        display: flex !important;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .flip-face {
+        position: static !important;
+        transform: none !important;
+        backface-visibility: visible !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="progress-bar"></div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="brand">
+      <button class="icon-btn" id="btn-toc" title="Mở mục lục (M)">☰ <span class="hide-sm">Mục lục</span></button>
+      <div class="brand-badge">4D</div>
+      <div class="brand-text">
+        <span class="brand-title">Nuôi Dạy Con Tuổi Dậy Thì</span>
+        <span class="brand-sub">Cẩm nang HTML 4D · Bé Trai &amp; Bé Gái</span>
+      </div>
+    </div>
+
+    <div class="track-switcher" role="group" aria-label="Chọn đối tượng">
+      <button class="track-btn active" data-set-track="all">⚖️ Tổng quan</button>
+      <button class="track-btn" data-set-track="boy">♂️ Bé Trai</button>
+      <button class="track-btn" data-set-track="girl">♀️ Bé Gái</button>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-mode" title="Chuyển chế độ Đọc / Thuyết trình">🎞️ <span class="hide-sm" id="mode-label">Slide</span></button>
+      <button class="icon-btn" id="btn-speak" title="Đọc bài giảng hiện tại">🔊 <span class="hide-sm">Đọc</span></button>
+      <button class="icon-btn" id="btn-theme" title="Đổi giao diện Sáng / Tối">☀️</button>
+      <button class="icon-btn" id="btn-print" title="In hoặc xuất PDF">🖨️</button>
+    </div>
+  </header>
+
+  <!-- TOC DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="toc-drawer" id="toc-drawer" aria-label="Mục lục bài giảng">
+    <div class="toc-header">
+      <h3>📚 Mục lục (12 Chuyên đề)</h3>
+      <button class="icon-btn" id="btn-toc-close">✕</button>
+    </div>
+    <div class="toc-list" id="toc-list"></div>
+    <div class="toc-footer">
+      Phím tắt: <strong>← / →</strong> chuyển slide · <strong>M</strong> mục lục · <strong>T</strong> đổi Sáng/Tối · <strong>F</strong> toàn màn hình
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main id="deck">
+
+    <!-- SLIDE 1: HERO -->
+    <section class="slide active-slide" id="slide-1" data-title="Trang bìa: Đồng hành cùng con" data-tag="Tổng quan 4D">
+      <div class="hero-grid">
+        <div>
+          <span class="slide-kicker">✨ Bài giảng tương tác HTML 4D · 8 – 18 tuổi</span>
+          <h1>
+            Nuôi Dạy Con <span class="gradient-text">Tuổi Dậy Thì</span><br />
+            <span style="font-size:0.62em; font-weight:700; color:var(--text-1);">Lộ Trình Riêng Biệt Cho <span class="gradient-boy">Bé Trai</span> &amp; <span class="gradient-girl">Bé Gái</span></span>
+          </h1>
+          <p class="lead">
+            Dậy thì không phải là “tuổi nổi loạn khó bảo” — đó là giai đoạn <strong>tái cấu trúc não bộ, hormone và bản sắc</strong> mạnh mẽ nhất đời người. Cẩm nang 4D giúp cha mẹ hiểu đúng sinh học, nói đúng tâm lý và giữ kết nối bền chặt với từng giới.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="goToSlide(1)">🚀 Bắt đầu bài giảng</button>
+            <button class="btn btn-boy" onclick="selectTrackAndJump('boy', 4)">♂️ Vào chuyên đề Bé Trai</button>
+            <button class="btn btn-girl" onclick="selectTrackAndJump('girl', 6)">♀️ Vào chuyên đề Bé Gái</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box tilt">
+              <div class="stat-val">12</div>
+              <div class="stat-lbl">Chuyên đề thực chiến</div>
+            </div>
+            <div class="stat-box tilt">
+              <div class="stat-val">8–18</div>
+              <div class="stat-lbl">Dòng thời gian tương tác</div>
+            </div>
+            <div class="stat-box tilt">
+              <div class="stat-val">2</div>
+              <div class="stat-lbl">Lộ trình Nam / Nữ riêng</div>
+            </div>
+            <div class="stat-box tilt">
+              <div class="stat-val">8</div>
+              <div class="stat-lbl">Tình huống mô phỏng</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-orb-wrap">
+          <div class="hero-orb tilt">
+            <div class="orbit-ring"></div>
+            <div class="orbit-ring ring-2"></div>
+            <div class="orbit-core">
+              <strong>4D</strong>
+              <span>Khoa học · Tâm lý<br />Thời gian · Tương tác</span>
+            </div>
+            <div class="orbit-chip c1">🧠 Hiểu não bộ</div>
+            <div class="orbit-chip c2">♂️ Bé Trai</div>
+            <div class="orbit-chip c3">♀️ Bé Gái</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-4d">
+        <div class="pillar">
+          <span class="pillar-num">1D</span>
+          <div><strong>Nội dung chuẩn khoa học</strong><span>Dựa trên tâm lý học phát triển &amp; giáo dục giới tính tích cực</span></div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">2D</span>
+          <div><strong>Chiều sâu không gian</strong><span>Thẻ 3D, sơ đồ não bộ &amp; so sánh trực quan Nam / Nữ</span></div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">3D</span>
+          <div><strong>Chiều thời gian động</strong><span>Thanh trượt 8→18 tuổi xem biến đổi sinh học &amp; cảm xúc</span></div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">4D</span>
+          <div><strong>Tương tác cá nhân hóa</strong><span>Thẻ lật, kịch bản nói chuyện, quiz &amp; checklist tự lưu</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BRAIN SCIENCE -->
+    <section class="slide" id="slide-2" data-title="Bản đồ não bộ & 4 nguyên tắc vàng" data-tag="Nền tảng khoa học">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker">🧠 Nền tảng khoa học</span>
+          <h2>Vì Sao Con “Bỗng Khác”? Giải Mã Chiếc Não Tuổi Dậy Thì</h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 02 / 12</span>
+      </div>
+      <p class="lead">
+        Hãy tưởng tượng tuổi dậy thì giống như một chiếc xe có <strong>chân ga đã cực mạnh (cảm xúc &amp; hormone)</strong> nhưng <strong>hệ thống phanh (lý trí &amp; tự kiểm soát)</strong> vẫn đang trong xưởng lắp ráp cho tới tận năm 24–25 tuổi.
+      </p>
+
+      <div class="grid grid-2" style="align-items: stretch;">
+        <!-- Interactive Dual-System SVG Diagram -->
+        <div class="card tilt" style="display:flex; flex-direction:column; justify-content:center;">
+          <h3 style="margin-bottom:10px;">Sơ Đồ Mất Cân Bằng Tạm Thời (10 – 17 tuổi)</h3>
+          <svg viewBox="0 0 460 265" width="100%" role="img" aria-label="Sơ đồ so sánh tốc độ phát triển hệ viền cảm xúc và vỏ não trước trán">
+            <defs>
+              <linearGradient id="gLimbic" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+              <linearGradient id="gPfc" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#34d399" />
+              </linearGradient>
+            </defs>
+            <!-- Stylized brain outline -->
+            <path d="M115 162 C68 158, 52 108, 86 78 C96 42, 148 26, 198 34 C248 20, 318 32, 344 74 C394 82, 412 134, 378 166 C362 198, 312 204, 276 196 C250 226, 214 236, 196 226 L190 198 C154 202, 122 186, 115 162 Z"
+                  fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.45)" stroke-width="2.5" />
+            <!-- Prefrontal cortex highlight -->
+            <path d="M84 96 C92 52, 144 34, 186 42 L182 128 C142 132, 102 124, 84 96 Z"
+                  fill="url(#gPfc)" fill-opacity="0.72" />
+            <!-- Limbic / Amygdala highlight -->
+            <ellipse cx="255" cy="128" rx="64" ry="44" fill="url(#gLimbic)" fill-opacity="0.82" />
+            <circle cx="255" cy="128" r="76" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6" />
+
+            <!-- Labels -->
+            <text x="132" y="82" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">VỎ NÃO</text>
+            <text x="132" y="99" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">TRƯỚC TRÁN</text>
+            <text x="132" y="116" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="10">Phanh ~ 55–70%</text>
+
+            <text x="255" y="122" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">HỆ VIỀN</text>
+            <text x="255" y="139" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Cảm xúc &amp; Dopamine</text>
+            <text x="255" y="155" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="10">Chân ga ~ 100%!</text>
+
+            <!-- Callout lines -->
+            <text x="18" y="246" fill="#34d399" font-size="11.5" font-weight="700">● Phanh: Kế hoạch, hậu quả, kiềm chế (xong ~25 tuổi)</text>
+            <text x="18" y="262" fill="#fb7185" font-size="11.5" font-weight="700">● Ga: Nhạy cảm bạn bè, sĩ diện, tìm cảm giác mới (11–15 tuổi)</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-2" style="gap:14px;">
+          <div class="card tilt">
+            <div class="card-icon">🌊</div>
+            <h3>1. Bình tĩnh trước khi dạy</h3>
+            <p>Khi con đang nóng giận, hệ viền đã “chiếm quyền lái”. Mắng lúc đó chỉ đổ thêm dầu vào lửa. Chờ cả hai hạ nhiệt 20 phút rồi hãy nói.</p>
+          </div>
+          <div class="card tilt">
+            <div class="card-icon">🤝</div>
+            <h3>2. Kết nối trước khi sửa lỗi</h3>
+            <p>Trẻ chỉ nghe lời góp ý từ người khiến chúng cảm thấy <strong>an toàn &amp; được tôn trọng</strong>. Công nhận cảm xúc không có nghĩa là chiều theo hành vi sai.</p>
+          </div>
+          <div class="card tilt">
+            <div class="card-icon">🚪</div>
+            <h3>3. Tôn trọng vùng riêng tư</h3>
+            <p>Gõ cửa trước khi vào phòng, không đọc trộm nhật ký/tin nhắn tùy tiện (trừ khi có dấu hiệu nguy hiểm rõ ràng tới an toàn tính mạng).</p>
+          </div>
+          <div class="card tilt">
+            <div class="card-icon">🪞</div>
+            <h3>4. Làm gương hơn răn dạy</h3>
+            <p>Ở tuổi dậy thì, con có “máy quét giả tạo” rất nhạy. Con học cách kiểm soát cảm xúc, dùng điện thoại và tôn trọng người khác từ chính cha mẹ.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout ok">
+        <strong>💡 Câu thần chú cho cha mẹ:</strong> “Con không cố tình chống đối mình — con đang học cách sống chung với một cơ thể mới và một bộ não đang nâng cấp mỗi ngày.”
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 4D TIMELINE SLIDER -->
+    <section class="slide" id="slide-3" data-title="Dòng thời gian 4D (8 – 18 tuổi)" data-tag="Chiều thời gian">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker">⏳ Chiều thời gian tương tác (3D → 4D)</span>
+          <h2>Bản Đồ Phát Triển Từ 8 Đến 18 Tuổi</h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 03 / 12</span>
+      </div>
+      <p class="lead">
+        Kéo thanh trượt độ tuổi để quan sát sự khác nhau rõ rệt về thời điểm khởi phát, biến đổi sinh học, tâm lý và chiến lược đồng hành giữa <strong>bé trai</strong> và <strong>bé gái</strong>.
+      </p>
+
+      <div class="timeline-controls">
+        <div class="age-readout">
+          <div>
+            <span class="age-big" id="age-display">12 tuổi</span>
+            <span class="muted" style="margin-left:8px;" id="age-school">Lớp 6 – Lớp 7</span>
+          </div>
+          <span class="age-stage-badge" id="age-stage-label">Khởi phát &amp; Tăng tốc</span>
+        </div>
+        <input type="range" id="age-slider" min="8" max="18" value="12" step="1" aria-label="Chọn độ tuổi của con" />
+        <div class="age-ticks" id="age-ticks"></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card boy-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <h3 class="txt-boy" style="font-size:1.15rem;">♂️ Bé Trai ở tuổi <span class="age-num-inline">12</span></h3>
+            <span class="flip-badge boy" id="boy-phase-badge">Tiền / Đầu dậy thì</span>
+          </div>
+          <div class="metric-bar">
+            <div class="metric-head"><span>Tốc độ dậy thì sinh học (Testosterone)</span><strong id="boy-bio-pct">40%</strong></div>
+            <div class="bar-track"><div class="bar-fill boy" id="boy-bio-bar" style="width:40%;"></div></div>
+          </div>
+          <div class="metric-bar">
+            <div class="metric-head"><span>Tự chủ &amp; Vỏ não trước trán</span><strong id="boy-pfc-pct">38%</strong></div>
+            <div class="bar-track"><div class="bar-fill pfc" id="boy-pfc-bar" style="width:38%;"></div></div>
+          </div>
+          <ul class="clean-list" id="boy-age-points" style="margin-top:14px;"></ul>
+          <div class="callout boy" style="margin-top:14px; font-size:0.87rem;">
+            <strong>🎯 Trọng tâm cha mẹ:</strong> <span id="boy-age-tip"></span>
+          </div>
+        </div>
+
+        <div class="card girl-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <h3 class="txt-girl" style="font-size:1.15rem;">♀️ Bé Gái ở tuổi <span class="age-num-inline">12</span></h3>
+            <span class="flip-badge girl" id="girl-phase-badge">Tăng tốc dậy thì</span>
+          </div>
+          <div class="metric-bar">
+            <div class="metric-head"><span>Tốc độ dậy thì sinh học (Estrogen)</span><strong id="girl-bio-pct">65%</strong></div>
+            <div class="bar-track"><div class="bar-fill girl" id="girl-bio-bar" style="width:65%;"></div></div>
+          </div>
+          <div class="metric-bar">
+            <div class="metric-head"><span>Tự chủ &amp; Vỏ não trước trán</span><strong id="girl-pfc-pct">44%</strong></div>
+            <div class="bar-track"><div class="bar-fill pfc" id="girl-pfc-bar" style="width:44%;"></div></div>
+          </div>
+          <ul class="clean-list" id="girl-age-points" style="margin-top:14px;"></ul>
+          <div class="callout girl" style="margin-top:14px; font-size:0.87rem;">
+            <strong>🎯 Trọng tâm cha mẹ:</strong> <span id="girl-age-tip"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout warn" id="age-alert-box">
+        <strong>⏱️ Lưu ý mốc vàng:</strong> Bé gái thường dậy thì sớm hơn bé trai khoảng <strong>1,5 – 2 năm</strong>. Vì vậy phụ huynh nên bắt đầu giáo dục giới tính nền tảng từ năm <strong>8–9 tuổi cho bé gái</strong> và <strong>9–10 tuổi cho bé trai</strong> trước khi cơ thể thay đổi thực sự.
+      </div>
+    </section>
+
+    <!-- SLIDE 4: COMPARISON -->
+    <section class="slide" id="slide-4" data-title="So sánh cốt lõi: Bé Trai vs Bé Gái" data-tag="Phân tích đối chiếu">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker">⚖️ Phân tích đối chiếu</span>
+          <h2>Điểm Khác Biệt Cốt Lõi: Vì Sao Không Thể Dạy Như Nhau?</h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 04 / 12</span>
+      </div>
+      <p class="lead">
+        Mỗi đứa trẻ là duy nhất, nhưng hiểu các xu hướng sinh học – tâm lý phổ biến giúp cha mẹ tránh áp sai cách (ví dụ: ép con trai phải giãi bày ngay như con gái, hoặc bảo con gái “có gì đâu mà khóc” khi con đang cần được lắng nghe).
+      </p>
+
+      <div class="tab-bar" id="compare-tabs">
+        <button class="tab-btn active" data-cmp="all">📋 Tổng hợp tất cả</button>
+        <button class="tab-btn" data-cmp="bio">🧬 Sinh học</button>
+        <button class="tab-btn" data-cmp="psy">💭 Tâm lý &amp; Cảm xúc</button>
+        <button class="tab-btn" data-cmp="comm">🗣️ Cách giao tiếp</button>
+        <button class="tab-btn" data-cmp="risk">🛡️ Nguy cơ cần phòng</button>
+      </div>
+
+      <div class="card table-wrap">
+        <table class="compare-table" id="compare-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">Tiêu chí</th>
+              <th class="col-boy" style="width:40%;">♂️ Bé Trai (Testosterone chủ đạo)</th>
+              <th class="col-girl" style="width:40%;">♀️ Bé Gái (Estrogen / Progesterone)</th>
+            </tr>
+          </thead>
+          <tbody id="compare-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: BOYS 1/2 - BODY & HEALTH -->
+    <section class="slide track-boy" id="slide-5" data-title="Bé Trai (1/2): Sinh học & Cơ thể" data-tag="Chuyên đề Bé Trai">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker boy">♂️ Chuyên đề riêng cho Bé Trai · Phần 1/2</span>
+          <h2>Sinh Học, Cơ Thể &amp; <span class="gradient-boy">Sức Khỏe Sinh Sản Nam</span></h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 05 / 12</span>
+      </div>
+      <p class="lead">
+        Bé trai thường ít chủ động hỏi về cơ thể mình vì sợ bị trêu chọc hoặc xấu hổ. Người bố (hoặc người mẹ cởi mở, tôn trọng) cần chủ động tạo “không gian an toàn” để giải đáp trước khi con tự tìm thông tin sai lệch trên mạng.
+      </p>
+
+      <div class="grid grid-3">
+        <div class="card boy-card tilt">
+          <div class="card-icon">📈</div>
+          <h3>Biến đổi cơ thể (9 – 15 tuổi)</h3>
+          <ul class="clean-list">
+            <li>Cao vọt, vai rộng, cơ bắp phát triển nhanh (có thể đau nhức nhẹ xương khớp khi đang lớn).</li>
+            <li>Vỡ giọng, yết hầu lộ rõ — <strong>tuyệt đối không nhại lại hay trêu giọng con</strong>.</li>
+            <li>Lông nách, lông mu, ria mép và tuyến mồ hôi hoạt động mạnh gây mùi cơ thể.</li>
+            <li>Dễ nổi mụn trứng cá, nhờn da mặt/lưng.</li>
+          </ul>
+        </div>
+        <div class="card boy-card tilt">
+          <div class="card-icon">🚿</div>
+          <h3>Vệ sinh &amp; Mộng tinh tự nhiên</h3>
+          <ul class="clean-list">
+            <li>Tắm rửa hằng ngày bằng sữa tắm/dung dịch dịu nhẹ; thay quần áo lót cotton thấm hút sau khi đổ mồ hôi.</li>
+            <li>Hướng dẫn chăm sóc vùng kín sạch sẽ, đúng cách (không dùng xà phòng sát khuẩn mạnh).</li>
+            <li><strong>Mộng tinh</strong> (xuất tinh khi ngủ) là hoàn toàn bình thường — không phải bệnh hay hư hỏng.</li>
+            <li>Dặn con tự thay đồ/ga giường riêng tư, không ai được phép phán xét.</li>
+          </ul>
+        </div>
+        <div class="card boy-card tilt">
+          <div class="card-icon">🥗</div>
+          <h3>Ngủ, Dinh dưỡng &amp; Thể lực</h3>
+          <ul class="clean-list">
+            <li>Ngủ đủ <strong>8,5 – 9,5 tiếng/đêm</strong> (trước 22h30) để hormone tăng trưởng tiết tối ưu.</li>
+            <li>Bổ sung đạm, canxi, kẽm, vitamin D, rau xanh và uống đủ nước (giảm nước ngọt có ga).</li>
+            <li>Vận động ngoài trời 60 phút/ngày: bóng rổ, bơi, chạy bộ, đạp xe giúp xả bớt năng lượng &amp; Testosterone dư.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:18px;">
+        <div class="card boy-card">
+          <h3>🛡️ Ranh giới cơ thể &amp; Chống xâm hại</h3>
+          <ul class="clean-list">
+            <li><strong>Bé trai cũng có nguy cơ bị xâm hại</strong> — đừng bao giờ chủ quan nghĩ “con trai thì không sao”.</li>
+            <li>Dạy quy tắc vùng đồ bơi: không ai được chạm vào, chụp ảnh hay ép con nhìn/chạm vùng nhạy cảm.</li>
+            <li>Dạy con nói “KHÔNG”, rời đi ngay và báo cho người lớn đáng tin — hứa sẽ luôn bảo vệ, không đổ lỗi.</li>
+          </ul>
+        </div>
+        <div class="card boy-card">
+          <h3>💻 Phòng chống nội dung 18+ &amp; Ngộ nhận</h3>
+          <ul class="clean-list">
+            <li>Nói thẳng rằng phim người lớn là <em>“diễn xuất phóng đại, không phải tình yêu hay thực tế”</em> — dễ gây nghiện dopamine và kỳ vọng sai lệch.</li>
+            <li>Bật bộ lọc an toàn (SafeSearch / Family Link) đi kèm <strong>giải thích lý do bảo vệ</strong>, không chỉ cấm đoán lén lút.</li>
+            <li>Thủ dâm tuổi dậy thì: giáo dục bằng góc nhìn khoa học (không cổ xúy, không dọa nạt gây mặc cảm tội lỗi; hướng con tập trung thể thao, học tập và sinh hoạt lành mạnh).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: BOYS 2/2 - PSYCHOLOGY -->
+    <section class="slide track-boy" id="slide-6" data-title="Bé Trai (2/2): Tâm lý & Bản lĩnh" data-tag="Chuyên đề Bé Trai">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker boy">♂️ Chuyên đề riêng cho Bé Trai · Phần 2/2</span>
+          <h2>Tâm Lý, Cảm Xúc &amp; <span class="gradient-boy">Định Hướng Bản Lĩnh Nam</span></h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 06 / 12</span>
+      </div>
+      <p class="lead">
+        Rất nhiều bé trai bị dạy vô thức rằng <em>“con trai không được khóc, không được yếu đuối”</em>. Cảm xúc không được gọi tên sẽ không biến mất — nó chuyển hóa thành <strong>cáu gắt, thu mình hoặc nghiện game</strong>.
+      </p>
+
+      <div class="grid grid-2">
+        <div class="card boy-card tilt">
+          <div class="card-icon">🚗</div>
+          <h3>Bí quyết vàng: “Nói chuyện vai kề vai”</h3>
+          <p>Khác với nhiều bé gái thích ngồi đối mặt tâm sự, phần lớn bé trai cảm thấy bị thẩm vấn nếu bố mẹ nhìn chằm chằm và hỏi <em>“Hôm nay con thế nào?”</em>. Hãy trò chuyện khi cùng:</p>
+          <ul class="clean-list">
+            <li>Đèo con trên xe máy / ngồi ô tô</li>
+            <li>Chạy bộ, đá bóng, lắp Lego, sửa đồ cùng nhau</li>
+            <li>Rửa bát, nấu ăn hoặc đi siêu thị tối</li>
+            <li>Chơi chung một ván game/cờ rồi khéo gợi chuyện</li>
+          </ul>
+        </div>
+
+        <div class="card boy-card tilt">
+          <div class="card-icon">🎮</div>
+          <h3>Quản lý Game &amp; Mạng xã hội không gây chiến</h3>
+          <p>Game kích hoạt dopamine và cảm giác <em>“mình giỏi, mình được công nhận”</em>. Cấm đột ngột dễ khiến con giận dữ hoặc trốn ra quán net.</p>
+          <ul class="clean-list">
+            <li><strong>Thỏa thuận bằng văn bản:</strong> Giờ chơi, điều kiện hoàn thành việc nhà/học trước.</li>
+            <li><strong>Cảnh báo trước 10 phút</strong> thay vì rút dây nguồn giữa trận.</li>
+            <li><strong>Tìm “phần thưởng thay thế” ngoài đời:</strong> thể thao, võ thuật, CLB robotics, đàn, bơi lội.</li>
+            <li>Đêm ngủ: sạc điện thoại ngoài phòng ngủ cho cả nhà (gồm cả bố mẹ!).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:18px;">
+        <div class="card tilt">
+          <h3>💪 Giải tỏa cơn giận an toàn</h3>
+          <p>Cho phép con có cảm xúc buồn/giận, nhưng đặt giới hạn rõ ràng về hành vi: <em>“Con có quyền tức giận, nhưng không được đập đồ hay xúc phạm ai.”</em> Dạy con cách hít sâu, đi bộ 10 phút, đấm bao cát/tập thể thao.</p>
+        </div>
+        <div class="card tilt">
+          <h3>🌟 Khen nỗ lực, không chỉ khen “thông minh”</h3>
+          <p>Bé trai rất sợ “mất mặt” trước bạn bè. Khen <em>“Bố nể cách con kiên trì tập mãi bài khó đó”</em> giúp con dám thử cái mới và chấp nhận thất bại thay vì bỏ cuộc hoặc đổ lỗi.</p>
+        </div>
+        <div class="card tilt">
+          <h3>🤝 Giáo dục tôn trọng &amp; Đồng thuận</h3>
+          <p>Dạy con bản lĩnh đàn ông thật sự là <strong>biết kiểm soát sức mạnh, tôn trọng cơ thể và cảm xúc của người khác</strong>, biết nhận lỗi, không trêu chọc ngoại hình con gái và không lan truyền ảnh riêng tư.</p>
+        </div>
+      </div>
+
+      <div class="callout boy">
+        <strong>👨‍👦 Vai trò đặc biệt của người bố (hoặc hình mẫu nam tích cực):</strong> Khi bố dám nói <em>“Hôm nay bố mệt / bố đã xử lý nóng quá, bố xin lỗi con”</em>, con trai học được bài học quý giá nhất về sự trưởng thành đích thực.
+      </div>
+    </section>
+
+    <!-- SLIDE 7: GIRLS 1/2 - BODY & HEALTH -->
+    <section class="slide track-girl" id="slide-7" data-title="Bé Gái (1/2): Sinh học & Cơ thể" data-tag="Chuyên đề Bé Gái">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker girl">♀️ Chuyên đề riêng cho Bé Gái · Phần 1/2</span>
+          <h2>Sinh Học, Cơ Thể &amp; <span class="gradient-girl">Sức Khỏe Sinh Sản Nữ</span></h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 07 / 12</span>
+      </div>
+      <p class="lead">
+        Bé gái bước vào tuổi dậy thì sớm hơn bé trai (có thể từ 8–9 tuổi). Sự chuẩn bị dịu dàng, đúng lúc giúp con đón nhận kỳ kinh đầu tiên và sự thay đổi vóc dáng bằng <strong>niềm tự hào thay vì hoảng sợ</strong>.
+      </p>
+
+      <div class="grid grid-3">
+        <div class="card girl-card tilt">
+          <div class="card-icon">🌸</div>
+          <h3>Biến đổi cơ thể (8 – 14 tuổi)</h3>
+          <ul class="clean-list">
+            <li>Vùng ngực bắt đầu phát triển — dẫn con đi mua áo lá/áo ngực học sinh mềm, thoáng khí đúng cỡ.</li>
+            <li>Hông nở, tăng cân sinh lý tự nhiên — <strong>tuyệt đối không chê con “béo”, “mập lên”</strong>.</li>
+            <li>Da nhờn/mụn, tóc nhanh bết, mùi cơ thể tăng.</li>
+            <li>Khí hư trắng trong không mùi là dấu hiệu cơ thể khỏe mạnh trước khi có kinh nguyệt.</li>
+          </ul>
+        </div>
+        <div class="card girl-card tilt">
+          <div class="card-icon">🎒</div>
+          <h3>“Bộ Kit Đón Tuổi Mới” (Chuẩn bị trước!)</h3>
+          <ul class="clean-list">
+            <li>Đặt sẵn trong cặp sách một túi vải nhỏ kín đáo: <strong>2–3 miếng băng vệ sinh</strong>, 1 quần lót sạch, khăn giấy ướt và túi nhỏ đựng đồ thay.</li>
+            <li>Hướng dẫn thay băng mỗi <strong>3–4 tiếng</strong> (dù ít), rửa sạch bằng nước ấm/dung dịch dịu nhẹ (lau từ trước ra sau).</li>
+            <li>Ghi chú chu kỳ bằng sổ tay/ứng dụng để hiểu nhịp cơ thể.</li>
+            <li>Nhắc con: kinh nguyệt không phải “bẩn” hay “xui xẻo” — đó là dấu hiệu cơ thể khỏe mạnh.</li>
+          </ul>
+        </div>
+        <div class="card girl-card tilt">
+          <div class="card-icon">🫖</div>
+          <h3>Hiểu hội chứng PMS &amp; Chăm sóc bản thân</h3>
+          <ul class="clean-list">
+            <li>Trước kỳ kinh 3–7 ngày, estrogen/progesterone giảm làm con dễ tủi thân, đau ngực, thèm ngọt hoặc cáu gắt.</li>
+            <li>Chuẩn bị túi chườm ấm, nước ấm, ngủ đủ 8,5–9,5 tiếng, bổ sung sắt &amp; thực phẩm giàu magie (chuối, hạt, rau xanh).</li>
+            <li>Đi khám bác sĩ phụ khoa/nhi nếu đau bụng dữ dội nghỉ học nhiều ngày, rong kinh &gt; 7 ngày hoặc mất kinh bất thường.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:18px;">
+        <div class="card girl-card">
+          <h3>🛡️ Ranh giới cơ thể &amp; Tự bảo vệ an toàn</h3>
+          <ul class="clean-list">
+            <li>Con có <strong>toàn quyền quyết định</strong> ai được ôm, nắm tay hay chụp ảnh mình (kể cả họ hàng/người quen).</li>
+            <li>Cảnh giác với <em>“người lớn thân thiện quá mức”</em>, lời khen gài bẫy, tặng quà bí mật hoặc yêu cầu giữ bí mật với bố mẹ.</li>
+            <li>Quy tắc 3 bước an toàn mạng: Không gửi ảnh riêng tư — Không gặp người quen online một mình — Báo ngay khi bị đe dọa (bố mẹ cam kết không mắng).</li>
+          </ul>
+        </div>
+        <div class="card girl-card">
+          <h3>🍽️ Dinh dưỡng &amp; Phòng rối loạn ăn uống</h3>
+          <ul class="clean-list">
+            <li>Nhiều bé gái 11–16 tuổi tự nhịn ăn, uống trà giảm cân cấp tốc theo TikTok → suy nhược, rụng tóc, rối loạn kinh nguyệt.</li>
+            <li>Chuyển ngôn ngữ gia đình từ <em>“ăn ít kẻo béo”</em> sang <em>“ăn để có năng lượng học, chơi và da khỏe”</em>.</li>
+            <li>Khuyến khích vận động vì niềm vui (nhảy, cầu lông, yoga, bơi, chạy bộ) thay vì để “đốt calo trừng phạt bản thân”.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: GIRLS 2/2 - PSYCHOLOGY -->
+    <section class="slide track-girl" id="slide-8" data-title="Bé Gái (2/2): Tâm lý & Tự tin" data-tag="Chuyên đề Bé Gái">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker girl">♀️ Chuyên đề riêng cho Bé Gái · Phần 2/2</span>
+          <h2>Tâm Lý, Hình Ảnh Bản Thân &amp; <span class="gradient-girl">Bản Lĩnh Tự Tin</span></h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 08 / 12</span>
+      </div>
+      <p class="lead">
+        Thế giới bên trong của bé gái dậy thì giống như một chiếc <strong>ra-đa cực nhạy</strong>: nhạy với ánh nhìn của người khác, sợ bị tẩy chay khỏi nhóm bạn và chịu áp lực nặng nề từ “chuẩn đẹp” trên mạng xã hội.
+      </p>
+
+      <div class="grid grid-2">
+        <div class="card girl-card tilt">
+          <div class="card-icon">🪞</div>
+          <h3>Áp lực ngoại hình &amp; Bẫy mạng xã hội</h3>
+          <p>Thuật toán mạng xã hội liên tục đẩy ảnh đã qua bộ lọc, khiến con dễ so sánh cơ thể thật của mình với hình ảnh ảo.</p>
+          <ul class="clean-list">
+            <li>Cùng con xem và trò chuyện vui vẻ về <em>“hậu trường ánh sáng &amp; app chỉnh ảnh”</em>.</li>
+            <li>Ngừng bình luận tiêu cực về cân nặng của chính mẹ/chị em trước mặt con.</li>
+            <li>Khen <strong>phẩm chất &amp; năng lực</strong> (sự tử tế, óc hài hước, sự khéo léo, cách lập luận) nhiều gấp 3 lần khen ngoại hình.</li>
+            <li>Giúp con chọn theo dõi các kênh học tập, nghệ thuật, thể thao tích cực thay vì kênh “chạy đua nhan sắc”.</li>
+          </ul>
+        </div>
+
+        <div class="card girl-card tilt">
+          <div class="card-icon">🫂</div>
+          <h3>Tình bạn, “Drama” &amp; Nỗi sợ bị cô lập</h3>
+          <p>Với bé gái 11–15 tuổi, bị bạn thân giận hoặc loại khỏi nhóm chat đau không kém một cú sốc thật sự. Đừng gạt đi bằng câu <em>“Có chuyện trẻ con mà cũng khóc!”</em>.</p>
+          <ul class="clean-list">
+            <li><strong>Bước 1 — Lắng nghe trọn vẹn:</strong> Đặt điện thoại xuống, hỏi <em>“Con muốn mẹ chỉ nghe thôi hay muốn mẹ gợi ý cách xử lý?”</em></li>
+            <li><strong>Bước 2 — Phản chiếu cảm xúc:</strong> <em>“Bị bạn nói sau lưng chắc con tủi thân và bất ngờ lắm.”</em></li>
+            <li><strong>Bước 3 — Mở rộng vòng tròn:</strong> Khuyến khích con tham gia CLB/năng khiếu ngoài lớp để không đặt toàn bộ giá trị bản thân vào 1 nhóm bạn.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:18px;">
+        <div class="card tilt">
+          <h3>🚩 Dạy nhận diện “Tình yêu thao túng”</h3>
+          <p>Giúp con phân biệt quan tâm lành mạnh vs kiểm soát: đòi mật khẩu, cấm chơi với bạn khác, dọa làm hại bản thân nếu chia tay, ép gửi ảnh riêng tư hoặc ép làm điều con chưa sẵn sàng.</p>
+        </div>
+        <div class="card tilt">
+          <h3>🗣️ Dạy con nói “Không” không tội lỗi</h3>
+          <p>Nhiều bé gái được khen “ngoan” nên rất ngại từ chối. Thực hành ở nhà quyền nói “không” lịch sự, dứt khoát và tôn trọng ranh giới thời gian/cảm xúc của chính con.</p>
+        </div>
+        <div class="card tilt">
+          <h3>👨‍👧 Tình yêu thương của người bố</h3>
+          <p>Cách bố đối xử tôn trọng với mẹ và lắng nghe con gái sẽ định hình <strong>“tiêu chuẩn tối thiểu”</strong> mà con kỳ vọng ở người bạn đời sau này.</p>
+        </div>
+      </div>
+
+      <div class="callout girl">
+        <strong>💬 Quy tắc vàng với bé gái:</strong> Khi con khóc hoặc kể chuyện rắc rối, đừng vội sửa lỗi. Hãy trao một cái ôm hoặc 10 phút im lặng lắng nghe trước — khi thấy được hiểu, con sẽ tự tìm thấy sự mạnh mẽ của mình.
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 3D FLIP CARDS -->
+    <section class="slide" id="slide-9" data-title="Thẻ lật 3D: Giải mã lời con nói" data-tag="Giao tiếp thực chiến">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker">🔄 Thẻ lật 3D tương tác</span>
+          <h2>Từ Điển Giải Mã: Con Nói Gì vs Con Thực Sự Cần Gì?</h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 09 / 12</span>
+      </div>
+      <p class="lead">
+        Chạm vào từng thẻ để lật 3D và xem điều đang diễn ra đằng sau câu nói gai góc của con, kèm <strong>câu nên nói</strong> và <strong>câu nên tránh</strong>.
+      </p>
+
+      <div class="tab-bar" id="flip-filter">
+        <button class="tab-btn active" data-flip-filter="all">Tất cả (9 thẻ)</button>
+        <button class="tab-btn" data-flip-filter="boy">♂️ Hay gặp ở Bé Trai</button>
+        <button class="tab-btn" data-flip-filter="girl">♀️ Hay gặp ở Bé Gái</button>
+        <button class="tab-btn" data-flip-filter="both">⚖️ Chung cả hai</button>
+        <button class="tab-btn" id="btn-flip-all" style="margin-left:auto;">↻ Lật tất cả</button>
+      </div>
+
+      <div class="flip-grid" id="flip-grid"></div>
+    </section>
+
+    <!-- SLIDE 10: DIFFICULT CONVERSATION SCRIPTS -->
+    <section class="slide" id="slide-10" data-title="6 kịch bản trò chuyện khó" data-tag="Mẫu thoại thực tế">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker">🎙️ Mẫu thoại dùng ngay tối nay</span>
+          <h2>6 Kịch Bản Trò Chuyện Khó (Không Ngại, Không Sượng)</h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 10 / 12</span>
+      </div>
+      <p class="lead">
+        Chọn một chủ đề dưới đây để xem <strong>câu mở lời tự nhiên</strong>, <strong>lời thoại gợi ý riêng cho bé trai / bé gái</strong> và <strong>câu tuyệt đối tránh</strong>. Bạn có thể bấm nút sao chép để lưu lại.
+      </p>
+
+      <div class="tab-bar" id="script-tabs"></div>
+      <div class="script-panel" id="script-panel"></div>
+    </section>
+
+    <!-- SLIDE 11: INTERACTIVE QUIZ SIMULATOR -->
+    <section class="slide" id="slide-11" data-title="Phòng thực hành: 8 tình huống" data-tag="Mô phỏng phản xạ">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker">🎮 Phòng thực hành phản xạ</span>
+          <h2>Bạn Sẽ Xử Lý Thế Nào? (8 Tình Huống Thực Tế)</h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 11 / 12</span>
+      </div>
+      <p class="lead">
+        4 tình huống dành cho <strong>bé trai</strong> và 4 tình huống dành cho <strong>bé gái</strong>. Hãy chọn phản ứng gần nhất với cách bạn xử lý để nhận phân tích tâm lý ngay lập tức.
+      </p>
+
+      <div class="quiz-top">
+        <div class="tab-bar" id="quiz-filter" style="margin-bottom:0;">
+          <button class="tab-btn active" data-qf="all">Tất cả (8)</button>
+          <button class="tab-btn" data-qf="boy">♂️ Bé Trai (4)</button>
+          <button class="tab-btn" data-qf="girl">♀️ Bé Gái (4)</button>
+        </div>
+        <div class="quiz-score-pill" id="quiz-score">Điểm: 0 / 0 đã trả lời</div>
+      </div>
+
+      <div class="quiz-card" id="quiz-card"></div>
+    </section>
+
+    <!-- SLIDE 12: ACTION CHECKLIST, RED FLAGS & NOTES -->
+    <section class="slide" id="slide-12" data-title="Checklist đồng hành & Ghi chú" data-tag="Hành động ngay">
+      <div class="slide-header-row">
+        <div>
+          <span class="slide-kicker">✅ Kế hoạch hành động cá nhân</span>
+          <h2>Checklist 30 Ngày Đồng Hành &amp; Dấu Hiệu Cần Chuyên Gia</h2>
+        </div>
+        <span class="slide-num-pill">Chuyên đề 12 / 12</span>
+      </div>
+
+      <div class="progress-ring-wrap">
+        <svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="7"></circle>
+          <circle id="ring-progress" cx="32" cy="32" r="26" fill="none" stroke="var(--accent)" stroke-width="7"
+                  stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"
+                  transform="rotate(-90 32 32)" style="transition: stroke-dashoffset 0.4s ease;"></circle>
+          <text id="ring-text" x="32" y="37" text-anchor="middle" fill="var(--text-0)" font-size="13" font-weight="800">0%</text>
+        </svg>
+        <div style="flex:1;">
+          <h3 style="margin-bottom:2px;">Tiến độ thực hành của gia đình bạn</h3>
+          <p class="muted" id="checklist-summary">Tích vào từng việc bạn đã hoặc cam kết làm trong 30 ngày tới (tự động lưu trên máy).</p>
+        </div>
+        <button class="btn btn-ghost no-print" id="btn-reset-checks" style="padding:8px 14px; font-size:0.8rem;">Đặt lại</button>
+      </div>
+
+      <div class="grid grid-3" id="checklist-grid"></div>
+
+      <div class="callout danger" style="margin-top:22px;">
+        <strong>🚨 Dấu hiệu cảnh báo cần đưa con đi gặp chuyên gia tâm lý / bác sĩ (đừng tự chịu một mình):</strong>
+        <ul class="clean-list" style="margin-top:8px;">
+          <li>Thay đổi rõ rệt kéo dài <strong>trên 2 tuần</strong>: mất ngủ/ngủ quá nhiều, chán ăn hoặc ăn vô độ, tụt dốc học tập bất thường.</li>
+          <li>Rút lui hoàn toàn khỏi bạn bè và mọi sở thích từng rất yêu thích, thường xuyên nói lời vô giá trị hoặc tự ti cực đoan.</li>
+          <li>Có dấu hiệu tự làm đau bản thân (vết cắt, giấu tay áo dài giữa trời nóng), dùng chất kích thích hoặc bị bắt nạt mạng kéo dài.</li>
+          <li>Nhắc đến ý nghĩ biến mất/tự hại — <strong>luôn coi đây là tình huống khẩn cấp</strong>, ở cạnh con và tìm hỗ trợ chuyên môn ngay.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <h3>📝 Ghi chú &amp; Cam kết riêng của gia đình (tự động lưu)</h3>
+          <div class="btn-row no-print">
+            <button class="btn btn-ghost" id="btn-export-notes" style="padding:7px 13px; font-size:0.8rem;">💾 Tải ghi chú (.txt)</button>
+            <button class="btn btn-primary" onclick="window.print()" style="padding:7px 14px; font-size:0.8rem;">🖨️ In / Xuất PDF cẩm nang</button>
+          </div>
+        </div>
+        <textarea class="notes-area" id="parent-notes" placeholder="Ví dụ: Tuần này bố sẽ rủ con trai đi chạy bộ tối thứ 4 để hỏi chuyện trường lớp. Mẹ sẽ chuẩn bị sẵn túi kit tuổi mới cho con gái..."></textarea>
+        <p class="muted" id="notes-status" style="margin-top:6px; font-size:0.78rem;">Trạng thái: Sẵn sàng lưu cục bộ trên trình duyệt này.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM FLOATING DOCK -->
+  <nav class="bottom-dock no-print" aria-label="Điều hướng slide">
+    <button class="dock-btn" id="btn-prev" title="Chuyên đề trước (←)">← Trước</button>
+    <span class="dock-counter" id="dock-counter">01 / 12</span>
+    <button class="dock-btn" id="btn-next" title="Chuyên đề tiếp (→)">Tiếp →</button>
+    <button class="dock-btn" id="btn-fullscreen" title="Toàn màn hình (F)">⛶</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       DATA REPOSITORY — TIMELINE, COMPARISON, FLIP CARDS, SCRIPTS, QUIZ, CHECKLIST
+       ============================================================ */
+    const AGE_DATA = {
+      8: {
+        school: "Lớp 2 – Lớp 3",
+        stage: "Gieo mầm nền tảng",
+        boy: {
+          phase: "Chưa dậy thì",
+          bio: 10, pfc: 24,
+          points: [
+            "Tốc độ lớn đều, năng lượng thể chất dồi dào, thích thi đua và trò chơi vận động.",
+            "Cơ thể chưa có dấu hiệu dậy thì rõ rệt nhưng bắt đầu tò mò về sự khác nhau giữa nam và nữ.",
+            "Rất dễ bị ảnh hưởng bởi thói quen sinh hoạt & màn hình của gia đình."
+          ],
+          tip: "Dạy quy tắc vùng đồ bơi (bảo vệ cơ thể) và gọi đúng tên các bộ phận sinh học một cách tự nhiên."
+        },
+        girl: {
+          phase: "Tiền dậy thì sớm",
+          bio: 18, pfc: 26,
+          points: [
+            "Một số bé gái bắt đầu có dấu hiệu dậy thì sớm (mô ngực hơi nhú, tăng chiều cao nhẹ).",
+            "Bắt đầu ý thức về ngoại hình, so sánh đồ dùng và thích chơi theo nhóm bạn gái thân.",
+            "Cần được giải thích sớm về việc cơ thể sắp thay đổi để không hoảng hốt."
+          ],
+          tip: "Khởi động câu chuyện “cơ thể con sắp lớn” và kiểm tra nếu bé dậy thì quá sớm (trước 8 tuổi nên khám nhi khoa)."
+        }
+      },
+      9: {
+        school: "Lớp 3 – Lớp 4",
+        stage: "Chuẩn bị tâm lý sớm",
+        boy: {
+          phase: "Tiền dậy thì",
+          bio: 15, pfc: 27,
+          points: [
+            "Khả năng tư duy logic tăng, thích được giao việc “người lớn nhỏ” trong nhà.",
+            "Chưa biến đổi mạnh nhưng bắt đầu nghe từ lóng về giới tính từ bạn bè hoặc mạng.",
+            "Cần rèn thói quen tự vệ sinh cá nhân, ngủ sớm và chơi thể thao."
+          ],
+          tip: "Thiết lập thỏa thuận thời gian dùng thiết bị điện tử rõ ràng trước khi vào giai đoạn nhạy cảm."
+        },
+        girl: {
+          phase: "Khởi phát sớm",
+          bio: 30, pfc: 30,
+          points: [
+            "Nhiều bé bắt đầu phát triển ngực, mọc lông nách/mu lưa thưa, cơ thể thay đổi đường nét.",
+            "Tâm lý nhạy cảm hơn với nhận xét từ bạn bè và người lớn trong nhà.",
+            "Có thể xuất hiện khí hư trắng trong nhẹ — dấu hiệu bình thường trước kỳ kinh."
+          ],
+          tip: "Chuẩn bị sớm bộ kit kinh nguyệt và sách tranh khoa học để con hiểu rõ cơ chế trước kỳ kinh đầu tiên."
+        }
+      },
+      10: {
+        school: "Lớp 4 – Lớp 5",
+        stage: "Mốc chuyển giao quan trọng",
+        boy: {
+          phase: "Bắt đầu khởi phát",
+          bio: 24, pfc: 30,
+          points: [
+            "Tinh hoàn và cơ thể bắt đầu tiết thêm testosterone; mồ hôi có thể bắt đầu có mùi.",
+            "Đôi lúc phản ứng bướng hơn, thích được tôn trọng như một người bạn lớn.",
+            "Dễ bị thu hút bởi video ngắn, game đối kháng và thần tượng mạng."
+          ],
+          tip: "Trò chuyện trước về vỡ giọng, mùi cơ thể và mộng tinh như dấu hiệu tự hào rằng con đang lớn khỏe."
+        },
+        girl: {
+          phase: "Tăng tốc biến đổi",
+          bio: 45, pfc: 34,
+          points: [
+            "Chiều cao tăng vọt (có thể tăng 6–8 cm/năm); bắt đầu cần áo lá/áo ngực học sinh mềm.",
+            "Một số bé gái đã có kỳ kinh đầu tiên vào năm lớp 4–5.",
+            "Nhạy cảm mạnh với chuyện nhóm bạn, bắt đầu xuất hiện “thầm thích” bạn cùng lớp."
+          ],
+          tip: "Khen ngợi sự khỏe mạnh thay vì vóc dáng; dạy con giữ vệ sinh và trân trọng cơ thể đang thay đổi."
+        }
+      },
+      11: {
+        school: "Lớp 5 – Lớp 6",
+        stage: "Khởi phát & Nhạy cảm mới",
+        boy: {
+          phase: "Đầu dậy thì",
+          bio: 32, pfc: 34,
+          points: [
+            "Cần vệ sinh kỹ hơn, bắt đầu để ý tới quần áo, tóc tai nhưng có lúc lại cực kỳ xuề xòa.",
+            "Chuyển cấp lên THCS tạo áp lực bạn bè mới và nhu cầu thể hiện “chất riêng”.",
+            "Bắt đầu tò mò về cơ thể người khác và dễ chạm mặt nội dung 18+ tình cờ trên mạng."
+          ],
+          tip: "Đồng hành qua cú sốc chuyển cấp cấp 2; hướng dẫn con phân biệt ảnh/video thật vs giả trên Internet."
+        },
+        girl: {
+          phase: "Giữa dậy thì sớm",
+          bio: 56, pfc: 39,
+          points: [
+            "Phần lớn bé gái đã hoặc sắp đón kỳ kinh nguyệt đầu tiên; cần túi kit kín đáo trong cặp.",
+            "Cảm xúc lên xuống nhanh (dễ khóc, dễ giận vô cớ trước kỳ kinh).",
+            "Rất sợ bị nhóm bạn tẩy chay hoặc cười chê vì ngoại hình."
+          ],
+          tip: "Ghi nhận cảm xúc trước khi đưa lời khuyên; cùng con luyện cách trả lời lịch sự khi bị trêu chọc."
+        }
+      },
+      12: {
+        school: "Lớp 6 – Lớp 7",
+        stage: "Khởi phát & Tăng tốc",
+        boy: {
+          phase: "Tiền / Đầu dậy thì",
+          bio: 45, pfc: 38,
+          points: [
+            "Chiều cao và cân nặng bắt đầu bứt tốc; có thể xuất hiện mụn đầu đen và giọng khàn nhẹ.",
+            "Đôi lúc khép cửa phòng, ít kể chuyện trường lớp hơn trước.",
+            "Bị ảnh hưởng mạnh bởi bạn bè cùng nhóm và game online."
+          ],
+          tip: "Áp dụng “nói chuyện vai kề vai” khi đi dạo/chơi thể thao; tuyệt đối không chê giọng hay trêu mụn con."
+        },
+        girl: {
+          phase: "Tăng tốc dậy thì",
+          bio: 68, pfc: 44,
+          points: [
+            "Đa số bé gái đã có kinh nguyệt; cơ thể thay đổi rõ rệt và dễ tự ti về cân nặng/da mặt.",
+            "Bắt đầu giữ bí mật riêng, thích tâm sự với bạn thân hơn bố mẹ.",
+            "Cảm xúc và hệ viền chạy nhanh hơn lý trí — hay cảm thấy “mẹ chẳng hiểu con”."
+          ],
+          tip: "Gõ cửa trước khi vào phòng; tạo buổi hẹn “hai mẹ con” không phán xét mỗi tuần."
+        }
+      },
+      13: {
+        school: "Lớp 7 – Lớp 8",
+        stage: "Tâm bão cảm xúc",
+        boy: {
+          phase: "Tăng tốc mạnh",
+          bio: 64, pfc: 42,
+          points: [
+            "Vỡ giọng rõ rệt, mọc ria mép, có thể trải nghiệm lần mộng tinh đầu tiên.",
+            "Rất sĩ diện trước bạn bè; phản ứng gắt nếu bị bố mẹ mắng hoặc kiểm soát trước mặt người khác.",
+            "Tìm kiếm cảm giác chinh phục, thử thách mạo hiểm và dễ quá đà với game."
+          ],
+          tip: "Giữ thể diện cho con nơi đông người; bình thường hóa mộng tinh và hướng năng lượng vào thể thao/dự án cá nhân."
+        },
+        girl: {
+          phase: "Đỉnh biến đổi",
+          bio: 80, pfc: 48,
+          points: [
+            "Tâm lý hướng mạnh vào ngoại hình, thời trang, thần tượng và mạng xã hội (TikTok/Instagram).",
+            "Dễ nảy sinh mâu thuẫn nhóm bạn gái (“drama” mạng, nói xấu sau lưng).",
+            "Có thể xuất hiện rung động đầu đời rất mạnh mẽ và lý tưởng hóa."
+          ],
+          tip: "Nói về bộ lọc ảnh & chuẩn đẹp ảo; làm “bến đỗ an toàn” khi con gặp chuyện bạn bè hoặc rung động."
+        }
+      },
+      14: {
+        school: "Lớp 8 – Lớp 9",
+        stage: "Đỉnh cao cái tôi & Bản sắc",
+        boy: {
+          phase: "Đỉnh dậy thì",
+          bio: 82, pfc: 47,
+          points: [
+            "Cao vọt mạnh (có thể 8–12 cm/năm), ăn rất khỏe, ngủ muộn nhưng sáng khó dậy.",
+            "Tư duy phản biện tăng cao — hay tranh luận với bố mẹ để thử giới hạn tự chủ.",
+            "Tò mò sâu về tình yêu, sức hút giới tính và định vị “mình là ai”."
+          ],
+          tip: "Chuyển từ vai “người ra lệnh” sang “cố vấn”; thảo luận thẳng thắn về tình yêu lành mạnh và đồng thuận (consent)."
+        },
+        girl: {
+          phase: "Ổn định dần sinh học",
+          bio: 88, pfc: 54,
+          points: [
+            "Chu kỳ kinh nguyệt dần đều hơn; chiều cao chững dần, ý thức rõ về phong cách riêng.",
+            "Áp lực học tập thi vào lớp 10 kết hợp với nhạy cảm ngoại hình dễ gây lo âu/mất ngủ.",
+            "Mong muốn được tin tưởng và có quyền tự quyết một số việc cá nhân."
+          ],
+          tip: "Đồng hành giảm áp lực thi cử; dạy con phân biệt tình yêu tôn trọng với hành vi kiểm soát/thao túng."
+        }
+      },
+      15: {
+        school: "Lớp 9 – Lớp 10",
+        stage: "Định hình giá trị & Tương lai",
+        boy: {
+          phase: "Gần hoàn tất sinh học",
+          bio: 90, pfc: 54,
+          points: [
+            "Cơ bắp và vai nở rõ hơn, giọng trầm ổn định, nhu cầu độc lập rất mạnh.",
+            "Dễ bị cuốn vào áp lực thành tích, tiền tiêu vặt, so sánh vật chất với bạn bè.",
+            "Cần rèn trách nhiệm tài chính, an toàn giao thông và quản lý thời gian."
+          ],
+          tip: "Trao quyền tự quyết kèm hậu quả tự nhiên; dạy con kỹ năng bảo vệ bản thân và tôn trọng bạn gái."
+        },
+        girl: {
+          phase: "Trưởng thành sinh học",
+          bio: 92, pfc: 60,
+          points: [
+            "Nội tâm sâu sắc hơn, bắt đầu nghĩ về ngành nghề, đam mê và hình mẫu người trưởng thành.",
+            "Có thể gặp stress vì so sánh điểm số hoặc mối quan hệ tình cảm tuổi học trò.",
+            "Dễ giấu nỗi buồn để tỏ ra “ổn” — cha mẹ cần quan sát hành vi ngủ/ăn."
+          ],
+          tip: "Thảo luận như hai người bạn lớn về giá trị sống, tài chính cá nhân và ranh giới an toàn trong tình yêu."
+        }
+      },
+      16: {
+        school: "Lớp 10 – Lớp 11",
+        stage: "Tập làm người trưởng thành",
+        boy: {
+          phase: "Ổn định nam tính",
+          bio: 95, pfc: 62,
+          points: [
+            "Sinh học gần trưởng thành hoàn toàn nhưng khả năng lường trước rủi ro vẫn chưa chín hẳn.",
+            "Quan tâm nghiêm túc hơn đến năng lực cá nhân, công nghệ, kiếm tiền sớm hoặc định hướng nghề.",
+            "Cần hướng dẫn về an toàn xe máy, phòng tránh chất kích thích/thuốc lá điện tử (vape)."
+          ],
+          tip: "Đàm phán ranh giới giờ giấc & tiền bạc minh bạch; khuyến khích con đi làm tình nguyện/dự án thực tế."
+        },
+        girl: {
+          phase: "Ổn định & Tự chủ",
+          bio: 96, pfc: 68,
+          points: [
+            "Rõ ràng hơn về ranh giới cá nhân, biết chọn bạn mà chơi hơn giai đoạn cấp 2.",
+            "Dễ chịu áp lực kỳ vọng “giỏi toàn diện” của gia đình hoặc chính bản thân.",
+            "Cần kiến thức sức khỏe sinh sản khoa học, thực tế (tránh thai an toàn, tôn trọng cơ thể)."
+          ],
+          tip: "Giữ cánh cửa đối thoại không phán xét về tình yêu, tương lai và sức khỏe tinh thần."
+        }
+      },
+      17: {
+        school: "Lớp 11 – Lớp 12",
+        stage: "Bản lĩnh & Hướng nghiệp",
+        boy: {
+          phase: "Hoàn thiện thể chất",
+          bio: 98, pfc: 70,
+          points: [
+            "Áp lực chọn ngành, thi đại học khiến con dễ thu mình hoặc cáu gắt khi bị hỏi dồn.",
+            "Tư duy độc lập cao, ghét bị so sánh với “con nhà người ta”.",
+            "Bắt đầu học cách chịu trách nhiệm với lựa chọn dài hạn."
+          ],
+          tip: "Ngồi cùng con phân tích ưu/nhược điểm từng con đường thay vì chọn thay; nhắc con giữ ngủ và vận động."
+        },
+        girl: {
+          phase: "Hoàn thiện thể chất",
+          bio: 98, pfc: 74,
+          points: [
+            "Dễ rơi vào lo âu cầu toàn trước kỳ thi tốt nghiệp / định hướng đại học.",
+            "Quan tâm đến kỹ năng sống tự lập (quản lý chi tiêu, an toàn khi sống xa nhà).",
+            "Cần sự khẳng định rằng giá trị của con không chỉ nằm ở 1 kỳ thi."
+          ],
+          tip: "Cùng con xây phương án A và B cho tương lai để giảm áp lực “một mất một còn”."
+        }
+      },
+      18: {
+        school: "Cuối cấp 3 / Ngưỡng cửa Đại học",
+        stage: "Cất cánh độc lập",
+        boy: {
+          phase: "Thanh niên trưởng thành",
+          bio: 100, pfc: 76,
+          points: [
+            "Chính thức đủ tuổi trưởng thành về pháp lý; não bộ vẫn tiếp tục hoàn thiện tới ~25 tuổi.",
+            "Cần sự tin tưởng từ gia đình đi kèm kỹ năng tự quản lý tài chính, sức khỏe và mối quan hệ.",
+            "Rất cần biết rằng nhà vẫn luôn là nơi an toàn để quay về khi vấp ngã."
+          ],
+          tip: "Chuyển hẳn sang mối quan hệ đồng hành ngang hàng — tôn trọng quyết định của con và sẵn sàng hỗ trợ khi con nhờ."
+        },
+        girl: {
+          phase: "Thanh niên trưởng thành",
+          bio: 100, pfc: 80,
+          points: [
+            "Đủ năng lực xây dựng lối sống riêng, biết chăm sóc cả thể chất lẫn tinh thần.",
+            "Đối mặt môi trường mới rộng lớn hơn (đại học/đi làm): cần tỉnh táo với lừa đảo & ranh giới tình cảm.",
+            "Cần niềm tin vững chắc rằng bố mẹ tôn trọng hành trình riêng của con."
+          ],
+          tip: "Gửi gắm niềm tin, giữ nhịp gọi điện hỏi thăm ấm áp (không kiểm soát từng giờ) và tôn trọng sự độc lập."
+        }
+      }
+    };
+
+    const COMPARE_ROWS = [
+      {
+        cat: "bio",
+        label: "Thời điểm khởi phát",
+        boy: "Thường muộn hơn: <strong>9 – 14 tuổi</strong> (đỉnh tăng tốc 12–15 tuổi).",
+        girl: "Thường sớm hơn 1,5–2 năm: <strong>8 – 13 tuổi</strong> (có thể có kinh từ lớp 4–6)."
+      },
+      {
+        cat: "bio",
+        label: "Hormone & Dấu hiệu chính",
+        boy: "Testosterone tăng vọt → vỡ giọng, vai rộng, cơ bắp, mùi cơ thể, mụn và <strong>mộng tinh</strong>.",
+        girl: "Estrogen/Progesterone theo chu kỳ → phát triển ngực, hông nở, tăng cân sinh lý, khí hư và <strong>kinh nguyệt</strong>."
+      },
+      {
+        cat: "psy",
+        label: "Cách biểu lộ cảm xúc",
+        boy: "Thường <strong>im lặng, rút về phòng</strong> hoặc xả ra bằng sự bực bội, hành động bốc đồng khi bí lời.",
+        girl: "Thường <strong>cảm nhận sâu và nhạy</strong> với lời nói, dễ khóc, tự suy diễn hoặc bị ảnh hưởng bởi chu kỳ PMS."
+      },
+      {
+        cat: "psy",
+        label: "Áp lực tâm lý nổi bật",
+        boy: "Sĩ diện, sợ bị chê yếu đuối, áp lực “phải thắng / phải giỏi”, khó chịu khi mất thể diện trước bạn.",
+        girl: "Áp lực ngoại hình (body image), so sánh trên mạng xã hội, sợ bị nhóm bạn tẩy chay hoặc hiểu lầm."
+      },
+      {
+        cat: "comm",
+        label: "Tư thế trò chuyện hiệu quả",
+        boy: "<strong>Vai kề vai</strong> (đi xe, chơi thể thao, làm việc cùng nhau) — nói ngắn, thẳng, logic, có chút hài hước.",
+        girl: "<strong>Lắng nghe trọn vẹn trước</strong> rồi mới gợi ý — xác nhận cảm xúc (“Mẹ hiểu con buồn lắm”) trước khi khuyên."
+      },
+      {
+        cat: "comm",
+        label: "Điều dễ làm con đóng lòng",
+        boy: "Cằn nhằn dài dòng, mắng trước mặt bạn bè, trêu giọng vỡ/mụn, kiểm soát thô bạo.",
+        girl: "Phê bình cân nặng/da mặt, xem nhẹ chuyện bạn bè (“có gì mà khóc”), vội dạy đời khi con chưa kể xong."
+      },
+      {
+        cat: "risk",
+        label: "Nguy cơ cần phòng ngừa",
+        boy: "Nghiện game/dopamine, tình cờ tiếp xúc 18+, liều lĩnh xe cộ, vape/chất kích thích, bị xâm hại nhưng giấu.",
+        girl: "Nhịn ăn giảm cân độc hại, bắt nạt mạng/bị cô lập, thao túng cảm xúc trong tình cảm sớm, rò rỉ ảnh riêng tư."
+      }
+    ];
+
+    const FLIP_CARDS = [
+      {
+        who: "boy", tag: "♂️ Bé Trai",
+        quote: "“Không có gì đâu! Đừng hỏi nữa!”",
+        feel: "Con đang rối hoặc xấu hổ, chưa biết gọi tên cảm xúc nên chọn đóng cửa để tự bảo vệ.",
+        say: "“Ok, bố/mẹ tôn trọng. Khi nào con muốn nói hoặc chỉ cần ngồi ăn chung thôi, cứ gọi nhé.”",
+        avoid: "“Lại giấu giếm gì đúng không? Hỏi thì phải trả lời ngay!”"
+      },
+      {
+        who: "girl", tag: "♀️ Bé Gái",
+        quote: "“Con béo quá / mặt con xấu quá, con không muốn đi học!”",
+        feel: "Con đang bất an trước ánh nhìn bạn bè hoặc so sánh với hình ảnh ảo trên mạng.",
+        say: "“Con đang lo có bạn nào nhận xét mình à? Mẹ thấy con vẫn rất khỏe và có nét riêng dễ thương — mình thử xem con có đang mệt không nhé.”",
+        avoid: "“Xấu đâu mà xấu, ăn ít lại chút là đẹp ngay!”"
+      },
+      {
+        who: "both", tag: "⚖️ Chung",
+        quote: "“Bố mẹ chẳng bao giờ hiểu con cả!”",
+        feel: "Con cảm thấy bị áp đặt hoặc chưa được lắng nghe góc nhìn của mình.",
+        say: "“Có lẽ bố/mẹ đã nói hơi vội. Cho bố/mẹ nghe lại theo cách con đang nhìn chuyện này nhé.”",
+        avoid: "“Đẻ con ra nuôi từng ấy năm mà bảo không hiểu à?”"
+      },
+      {
+        who: "boy", tag: "♂️ Bé Trai",
+        quote: "“Chỉ 5 phút nữa thôi, xong ván này đã!”",
+        feel: "Đang dở trận với bạn bè; thoát giữa chừng sẽ cảm thấy “mất uy tín” và bị mất kiểm soát.",
+        say: "“Được, 10 phút nữa đúng 21h30 con tắt máy nhé. Mẹ đặt hẹn giờ ở đây để không ai phải nhắc gắt.”",
+        avoid: "Rút phích cắm hoặc quát ầm lên ngay giữa trận."
+      },
+      {
+        who: "girl", tag: "♀️ Bé Gái",
+        quote: "“Từ giờ con không thèm chơi với nhỏ đó nữa!”",
+        feel: "Con đang tổn thương, thất vọng vì kỳ vọng ở tình bạn bị vỡ và cần chỗ dựa tinh thần.",
+        say: "“Nghe có vẻ con đang rất thất vọng về bạn ấy. Con muốn kể cho mẹ chuyện gì đã xảy ra không?”",
+        avoid: "“Toàn chuyện vớ vẩn tuổi học trò, lo học đi!”"
+      },
+      {
+        who: "both", tag: "⚖️ Chung",
+        quote: "“Kệ con đi, bạn nào chẳng thế!”",
+        feel: "Con muốn thuộc về nhóm bạn đồng trang lứa và cảm thấy bố mẹ đang quá khắt khe/lạc hậu.",
+        say: "“Bố/mẹ hiểu ai cũng muốn hòa nhập với bạn. Mình cùng bàn xem cách nào vừa vui với bạn vừa an toàn cho con nhé.”",
+        avoid: "“Mày mà đua đòi theo bạn xấu thì đừng có về nhà!”"
+      },
+      {
+        who: "boy", tag: "♂️ Bé Trai",
+        quote: "“Lớn rồi, bố mẹ đừng quản con nữa!”",
+        feel: "Con khao khát được công nhận là có năng lực và quyền tự chủ.",
+        say: "“Bố/mẹ rất muốn giao thêm quyền tự quyết cho con. Con thử đề xuất cách tự quản chuyện này trong 2 tuần nhé!”",
+        avoid: "“Lớn cái gì, còn ăn cơm nhà thì phải nghe!”"
+      },
+      {
+        who: "girl", tag: "♀️ Bé Gái",
+        quote: "“Hôm nay con mệt lắm, chẳng muốn làm gì cả.”",
+        feel: "Có thể đang kiệt sức vì áp lực học, thiếu ngủ, hoặc chịu ảnh hưởng từ chu kỳ kinh nguyệt/PMS.",
+        say: "“Ừ, tối nay con nghỉ sớm chút nhé. Mẹ pha ly nước ấm cho con, mai khỏe mình làm tiếp.”",
+        avoid: "“Có mỗi đi học thôi mà suốt ngày than mệt, lười biếng!”"
+      },
+      {
+        who: "both", tag: "⚖️ Chung",
+        quote: "“Con lỡ làm sai rồi…” (hoặc nói dối để giấu lỗi)",
+        feel: "Con sợ cơn giận và hình phạt của bố mẹ lớn hơn cả bản thân sai lầm đó.",
+        say: "“Cảm ơn con đã đủ dũng cảm nói thật. Bố/mẹ không vui về hành động đó, nhưng mình sẽ cùng nhau sửa nó trước.”",
+        avoid: "“Tại sao con lại ngu thế? Cấm túc cả tháng!”"
+      }
+    ];
+
+    const SCRIPTS = [
+      {
+        id: "body",
+        label: "🧬 Mộng tinh & Kinh nguyệt",
+        title: "Nói về thay đổi sinh học đầu đời một cách tự nhiên",
+        opener: "“Hôm nay mẹ/bố nhớ lại hồi bằng tuổi con ngày xưa cơ thể bắt đầu khác nhiều lắm. Con có thấy dạo này mình cao lên hay hay mệt hơn không?”",
+        boy: "“À, có một chuyện sinh học con trai nào cũng gặp là mộng tinh — tức là sáng ngủ dậy thấy ướt quần lót. Đấy hoàn toàn bình thường, nghĩa là cơ thể con đang phát triển khỏe mạnh. Con cứ tự thay đồ đi giặt, không có gì phải ngại hay giấu cả.”",
+        girl: "“Gần đến kỳ kinh nguyệt, cơ thể có thể hơi đau bụng hoặc dễ buồn. Mẹ để sẵn trong cặp con một túi nhỏ có băng vệ sinh và đồ thay rồi. Cứ 3–4 tiếng con thay một lần, có đau hay băn khoăn gì cứ nhắn mẹ ngay nhé.”",
+        avoid: "Tránh gọi đó là “bẩn”, “đến tháng xui”, “làm bậy” hoặc cười cợt khi con đỏ mặt."
+      },
+      {
+        id: "crush",
+        label: "💗 Tình cảm tuổi học trò",
+        title: "Khi con có “crush” hoặc bắt đầu yêu sớm",
+        opener: "“Ở tuổi con, thấy tim đập nhanh hay thích một bạn nào đó là điều rất đẹp và bình thường — hồi bằng tuổi con bố/mẹ cũng thế!”",
+        boy: "“Thích một bạn nghĩa là học cách tôn trọng bạn ấy — không ép buộc, không trêu chọc làm bạn buồn và tuyệt đối không chia sẻ ảnh/tin nhắn riêng của người khác. Con thấy bạn ấy có điểm gì hay?”",
+        girl: "“Một mối quan hệ lành mạnh phải làm con thấy vui, an toàn và tốt lên — chứ không phải lo sợ, kiểm soát mật khẩu hay bắt con làm điều con chưa sẵn sàng. Bố/mẹ luôn muốn nghe con kể mà không cấm đoán vô lý.”",
+        avoid: "Tránh tịch thu điện thoại đọc trộm tin nhắn hay mỉa mai: “Mới tí tuổi đã lo yêu đương!”"
+      },
+      {
+        id: "online",
+        label: "📱 An toàn mạng & Nội dung 18+",
+        title: "Xây “lá chắn nhận thức” thay vì chỉ cấm đoán",
+        opener: "“Trên mạng bây giờ quảng cáo và video lạ tự nhảy ra nhiều lắm. Có bao giờ con vô tình bấm trúng thứ gì thấy lạ hoặc khó chịu chưa?”",
+        boy: "“Phim/ảnh 18+ được dàn dựng phóng đại để câu view và gây nghiện, không phản ánh tình yêu hay cơ thể thật. Nó có thể làm não con khó tập trung và buồn bực. Khi vô tình thấy, con cứ tắt đi và tập trung vận động/học nhé.”",
+        girl: "“Tuyệt đối không gửi ảnh riêng tư hay ảnh hở cho bất kỳ ai — kể cả người con rất thích, vì ảnh đã gửi sẽ không thu lại được. Nếu từng lỡ bị ai gạ hoặc dọa tung ảnh, báo bố mẹ NGAY, bố mẹ sẽ bảo vệ con trước tiên.”",
+        avoid: "Tránh mắng “Đồ hư hỏng!” khi phát hiện lịch sử web — điều đó chỉ khiến con học cách xóa lịch sử giỏi hơn."
+      },
+      {
+        id: "boundary",
+        label: "🛡️ Ranh giới cơ thể",
+        title: "Quy tắc tự bảo vệ & phòng chống xâm hại",
+        opener: "“Cơ thể con là của con — kể cả khi người kia là người quen, họ hàng hay thầy cô, con luôn có quyền nói KHÔNG nếu thấy không thoải mái.”",
+        boy: "“Vùng đồ bơi là vùng riêng tư. Nếu ai cố chạm, chụp ảnh, cho xem hình nhạy cảm hoặc bảo con giữ bí mật về chuyện đó — con rời đi ngay và báo cho bố/mẹ. Con trai bị hại cũng hoàn toàn không phải lỗi của con.”",
+        girl: "“Không ai được phép ép con ôm, hôn, đi chỗ vắng một mình hoặc tặng quà kèm điều kiện ‘đừng nói cho mẹ’. Nếu gặp tình huống đáng ngờ, con có thể nhắn mật khẩu riêng ‘Gọi con về’ cho bố/mẹ bất kỳ lúc nào.”",
+        avoid: "Tránh ép con “Ra ôm/hôn bác đi mới ngoan!” — câu đó vô tình dạy con bỏ qua ranh giới cơ thể."
+      },
+      {
+        id: "bodyimage",
+        label: "🪞 Tự ti ngoại hình & Bắt nạt",
+        title: "Khi con bị chê bai hoặc tự so sánh mình với bạn",
+        opener: "“Cảm ơn con đã nói ra điều đó. Bị người khác nhận xét ngoại hình thật sự rất khó chịu — hồi xưa bố/mẹ cũng từng buồn vì mụn/chiều cao đấy.”",
+        boy: "“Cơ thể mỗi bạn lớn theo một tốc độ khác nhau (nhiều bạn cao muộn tới lớp 10–11). Giá trị của con trai nằm ở sự tự tin, cách chăm sóc sức khỏe và sự tử tế, không phải ở một lời trêu vô duyên.”",
+        girl: "“Rất nhiều ảnh trên mạng là ánh sáng + chỉnh sửa + góc chụp. Nếu có ai trêu cân nặng hay body của con, đó là sự thiếu tinh tế của họ chứ không phải lỗi của con. Mình cùng ăn khỏe, ngủ ngon và tập điều con thích nhé.”",
+        avoid: "Tránh hùa theo chê con hoặc bảo “Nhịn ăn bớt / bôi kem này cho trắng đi!”"
+      },
+      {
+        id: "mistake",
+        label: "🧩 Khi con mắc lỗi lớn",
+        title: "Kỷ luật tích cực để con học chịu trách nhiệm",
+        opener: "“Bố/mẹ đang hơi nóng, cho bố/mẹ 10 phút bình tĩnh đã rồi hai bố con/mẹ con mình cùng ngồi giải quyết nhé.”",
+        boy: "“Bố/mẹ rất trân trọng khi con nhận lỗi. Hành động này chưa ổn nên con sẽ chịu trách nhiệm khắc phục bằng cách [cụ thể]. Làm xong mình rút kinh nghiệm để lần sau con xử lý khôn ngoan hơn.”",
+        girl: "“Mắc lỗi không biến con thành người tệ — ai trưởng thành cũng từng sai. Mình cùng bình tĩnh xem nguyên nhân là gì, cách sửa ra sao và lần sau gặp tình huống tương tự con sẽ gọi ai để nhờ giúp?”",
+        avoid: "Tránh lôi lỗi cũ ra kể lại hàng giờ hoặc gắn nhãn “con lúc nào cũng vô trách nhiệm”."
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        who: "boy",
+        tag: "♂️ Bé Trai · 13 tuổi",
+        question: "Bố mẹ vô tình thấy lịch sử trình duyệt của con trai có tìm kiếm trang nội dung 18+. Phản ứng nào tốt nhất?",
+        options: [
+          { text: "Đóng máy tính ngay trước mặt con, quát mắng gay gắt và tịch thu điện thoại 1 tháng.", score: 0, type: "wrong" },
+          { text: "Giữ bình tĩnh, chọn lúc riêng tư nói chuyện thẳng thắn về tính phi thực tế/tác hại gây nghiện của nội dung 18+ và cùng bật lại bộ lọc an toàn.", score: 1, type: "correct" },
+          { text: "Lờ đi như không thấy gì vì nghĩ con trai lớn tự khắc biết.", score: 0, type: "suboptimal" }
+        ],
+        explain: "Mắng nhiếc khiến con xấu hổ cực độ và học cách giấu kín; lờ đi lại khiến con tiếp tục hiểu sai về giới tính từ nguồn độc hại. Đối thoại bình tĩnh + khoa học + hàng rào bảo vệ rõ ràng là hiệu quả nhất."
+      },
+      {
+        who: "girl",
+        tag: "♀️ Bé Gái · 11 tuổi",
+        question: "Con gái hốt hoảng chạy vào phòng báo lần đầu thấy máu kinh nguyệt và khóc sợ mình bị bệnh nặng. Cha mẹ nên làm gì?",
+        options: [
+          { text: "Ôm con trấn an, chúc mừng nhẹ nhàng con đã bước sang cột mốc lớn, hướng dẫn cách dùng băng vệ sinh và giữ vệ sinh thoải mái.", score: 1, type: "correct" },
+          { text: "Nhắc con “Đừng kể cho ai biết nhé, mất vệ sinh và xấu hổ lắm”.", score: 0, type: "wrong" },
+          { text: "Đưa đại gói băng vệ sinh rồi bảo con tự xem hướng dẫn trên bao bì.", score: 0, type: "suboptimal" }
+        ],
+        explain: "Kỳ kinh đầu tiên là ký ức theo con cả đời. Sự đón nhận ấm áp, bình thường hóa và hướng dẫn tận tình giúp con tự tin và không mặc cảm về cơ thể mình."
+      },
+      {
+        who: "boy",
+        tag: "♂️ Bé Trai · 14 tuổi",
+        question: "Con trai đi học về đóng sầm cửa phòng, không ăn cơm tối. Bạn xử lý thế nào?",
+        options: [
+          { text: "Mở cửa xông vào quát: “Ở nhà này không có kiểu thái độ đóng sầm cửa như thế!”", score: 0, type: "wrong" },
+          { text: "Để con yên khoảng 30 phút cho hạ nhiệt, sau đó gõ cửa để phần cơm/trái cây và nhắn nhẹ: “Khi nào đói ra ăn, cần bố/mẹ nghe chuyện thì gọi nhé.”", score: 1, type: "correct" },
+          { text: "Ngồi lì chờ đến khi con chịu mở miệng kể hết mới cho đi ngủ.", score: 0, type: "suboptimal" }
+        ],
+        explain: "Khi hệ viền đang quá tải, ép đối thoại ngay chỉ gây bùng nổ. Tôn trọng khoảng lặng + tín hiệu yêu thương rõ ràng giúp bé trai tự hạ nhiệt và chủ động mở lời sau đó."
+      },
+      {
+        who: "girl",
+        tag: "♀️ Bé Gái · 14 tuổi",
+        question: "Con gái gần đây bỏ bữa tối, chỉ uống nước chanh để “eo nhỏ như bạn trên TikTok”. Bạn nên nói gì?",
+        options: [
+          { text: "“Ừ, dạo này con cũng hơi tròn thật, giảm bớt tinh bột đi cho gọn.”", score: 0, type: "wrong" },
+          { text: "Tịch thu điện thoại xóa hết mạng xã hội ngay lập tức.", score: 0, type: "suboptimal" },
+          { text: "Trò chuyện ấm áp về hậu quả sức khỏe khi nhịn ăn, giải thích ảnh mạng đã chỉnh sửa, và rủ con cùng nấu bữa ăn lành mạnh + tập môn con thích.", score: 1, type: "correct" }
+        ],
+        explain: "Nhận xét tiêu cực về cân nặng đẩy con nhanh hơn vào rối loạn ăn uống. Hãy hướng sự chú ý về sức khỏe, năng lượng và tư duy phản biện trước mạng xã hội."
+      },
+      {
+        who: "boy",
+        tag: "♂️ Bé Trai · 12 tuổi",
+        question: "Bạn thấy con trai hay bị bạn bè trêu chọc vì giọng đang vỡ nghe khàn khàn và con trở nên ít nói ở lớp. Bạn nên làm gì?",
+        options: [
+          { text: "Ở nhà cười vui đùa nhại lại giọng con cho đỡ căng thẳng.", score: 0, type: "wrong" },
+          { text: "Khẳng định vỡ giọng là dấu hiệu tự nhiên rất ngầu khi lớn lên, dạy con câu đáp hài hước tự tin khi bị trêu và nhờ GVCN để ý nếu kéo dài.", score: 1, type: "correct" },
+          { text: "Bảo con “Kệ đi, đừng yếu đuối thế, có thế mà cũng buồn”.", score: 0, type: "suboptimal" }
+        ],
+        explain: "Giai đoạn vỡ giọng khiến bé trai cực kỳ ngại. Gia đình cần là nơi bảo vệ tự tôn và trang bị kỹ năng ứng phó chứ không phải nơi cười nhạo thêm."
+      },
+      {
+        who: "girl",
+        tag: "♀️ Bé Gái · 15 tuổi",
+        question: "Con gái tâm sự bạn trai mới quen đòi mật khẩu Facebook/Zalo và ghen khi con nói chuyện với bạn nam cùng lớp. Bạn sẽ gợi ý gì?",
+        options: [
+          { text: "“Nó ghen thế là tại nó yêu con thật đấy, đưa mật khẩu cho nó yên tâm cũng được.”", score: 0, type: "wrong" },
+          { text: "Cấm gặp gỡ bạn đó tuyệt đối ngay lập tức và khóa máy con.", score: 0, type: "suboptimal" },
+          { text: "Cảm ơn con đã tin tưởng kể, cùng con phân biệt “yêu thương tôn trọng” vs “kiểm soát/thao túng” và hướng dẫn con đặt ranh giới an toàn.", score: 1, type: "correct" }
+        ],
+        explain: "Đòi mật khẩu và cô lập bạn bè là cờ đỏ (red flag) rõ rệt của sự kiểm soát. Giúp con tự nhận diện giúp con miễn nhiễm cả trong tương lai, tốt hơn hẳn việc chỉ cấm đoán."
+      },
+      {
+        who: "boy",
+        tag: "♂️ Bé Trai · 15 tuổi",
+        question: "Con trai mê game, chơi quá giờ thỏa thuận 2 đêm liền dù sắp thi giữa kỳ. Bước xử lý khôn ngoan nhất?",
+        options: [
+          { text: "Ngồi cùng con lúc bình tĩnh, nhắc lại thỏa thuận đã ký, áp dụng hậu quả tự nhiên (tạm ngưng chơi 2 ngày) và tìm nguyên nhân con đang né stress học tập.", score: 1, type: "correct" },
+          { text: "Đập bàn phím / xóa sạch tài khoản game con cày cả năm.", score: 0, type: "wrong" },
+          { text: "Nhắc nhở qua loa rồi hôm sau lại cho chơi tiếp.", score: 0, type: "suboptimal" }
+        ],
+        explain: "Nhất quán nhưng không bạo lực giúp con học chịu trách nhiệm. Phá đồ gây oán hận sâu; thả nổi làm mất uy tín thỏa thuận."
+      },
+      {
+        who: "girl",
+        tag: "♀️ Bé Gái · 13 tuổi",
+        question: "Con gái khóc nức nở vì bị một nhóm bạn nữ lập nhóm chat nói xấu sau lưng. Phản ứng đầu tiên nên là gì?",
+        options: [
+          { text: "Lên mạng nhắn tin mắng thẳng phụ huynh và đám bạn đó cho hả giận.", score: 0, type: "wrong" },
+          { text: "Ngồi lắng nghe con trọn vẹn, công nhận nỗi đau, lưu lại bằng chứng nếu là bắt nạt mạng, rồi cùng con bàn cách xử lý và phối hợp nhà trường khi cần.", score: 1, type: "correct" },
+          { text: "Bảo con “Chắc con cũng ăn nói sao nên bạn mới ghét chứ gì!”", score: 0, type: "suboptimal" }
+        ],
+        explain: "Không đổ lỗi cho nạn nhân và không phản ứng bốc đồng trên mạng. Đồng cảm + bằng chứng + giải pháp bài bản bảo vệ con cả về cảm xúc lẫn an toàn."
+      }
+    ];
+
+    const CHECKLIST_GROUPS = [
+      {
+        id: "common",
+        title: "⚖️ Dành cho cả gia đình",
+        cls: "",
+        items: [
+          { id: "c1", text: "Thiết lập quy tắc sạc điện thoại ngoài phòng ngủ từ 22h00 (cả bố mẹ và con)." },
+          { id: "c2", text: "Thống nhất thói quen gõ cửa phòng và tôn trọng sự riêng tư của con." },
+          { id: "c3", text: "Dành ít nhất 15 phút/ngày kết nối 1-1 không phán xét, không hỏi điểm số." },
+          { id: "c4", text: "Thực hành câu nói: “Khi nào con sẵn sàng nói, bố/mẹ luôn nghe.”" }
+        ]
+      },
+      {
+        id: "boy",
+        title: "♂️ Hành động riêng với Bé Trai",
+        cls: "txt-boy",
+        items: [
+          { id: "b1", text: "Chủ động nói chuyện nhẹ nhàng về vỡ giọng, mùi cơ thể và mộng tinh." },
+          { id: "b2", text: "Tạo 1 hoạt động “vai kề vai” cố định mỗi tuần (thể thao, đi dạo, sửa đồ)." },
+          { id: "b3", text: "Cùng con xây lịch chơi game/dùng máy có cảnh báo trước 10 phút." },
+          { id: "b4", text: "Trò chuyện thẳng thắn về phòng tránh 18+, ranh giới cơ thể & tôn trọng phụ nữ." }
+        ]
+      },
+      {
+        id: "girl",
+        title: "♀️ Hành động riêng với Bé Gái",
+        cls: "txt-girl",
+        items: [
+          { id: "g1", text: "Chuẩn bị sẵn túi kit tuổi mới (băng vệ sinh, đồ thay sạch) kín đáo trong cặp." },
+          { id: "g2", text: "Chấm dứt mọi lời bình luận tiêu cực về cân nặng/ngoại hình trong nhà." },
+          { id: "g3", text: "Luyện tập quy tắc: lắng nghe cảm xúc trọn vẹn trước khi đưa lời khuyên." },
+          { id: "g4", text: "Thảo luận về ảnh chỉnh sửa trên mạng & dấu hiệu kiểm soát trong tình cảm." }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       STATE & PERSISTENCE
+       ============================================================ */
+    const LS_KEY = "html4d_puberty_parenting_v1";
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let currentSlideIdx = 0;
+    let currentTrack = "all";
+    let currentMode = "scroll";
+    let quizFilter = "all";
+    let quizIndex = 0;
+    let quizAnswered = {}; // { originalIdx: chosenOptIdx }
+    let allFlipped = false;
+
+    const saved = (() => {
+      try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}"); }
+      catch { return {}; }
+    })();
+
+    function persist(patch) {
+      Object.assign(saved, patch);
+      try { localStorage.setItem(LS_KEY, JSON.stringify(saved)); } catch {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    /* ============================================================
+       INIT TOC & NAVIGATION
+       ============================================================ */
+    function buildTOC() {
+      const list = document.getElementById("toc-list");
+      list.innerHTML = "";
+      slides.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.className = "toc-item" + (i === currentSlideIdx ? " current" : "");
+        btn.innerHTML = `
+          <span class="toc-num">${String(i + 1).padStart(2, "0")}</span>
+          <span class="toc-meta">
+            <span class="toc-title">${s.dataset.title || "Slide " + (i + 1)}</span>
+            <span class="toc-tag">${s.dataset.tag || ""}</span>
+          </span>`;
+        btn.onclick = () => {
+          toggleDrawer(false);
+          goToSlide(i);
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    function updateNavUI() {
+      const total = slides.length;
+      document.getElementById("dock-counter").textContent =
+        `${String(currentSlideIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      document.getElementById("btn-prev").disabled = currentSlideIdx === 0;
+      document.getElementById("btn-next").disabled = currentSlideIdx === total - 1;
+      const pct = total > 1 ? ((currentSlideIdx + 1) / total) * 100 : 100;
+      if (currentMode === "present") {
+        document.getElementById("progress-bar").style.width = pct + "%";
+      }
+      document.querySelectorAll(".toc-item").forEach((el, i) => {
+        el.classList.toggle("current", i === currentSlideIdx);
+      });
+    }
+
+    function goToSlide(idx) {
+      currentSlideIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active-slide", i === currentSlideIdx));
+      if (currentMode === "present") {
+        document.querySelector("main").scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const target = slides[currentSlideIdx];
+        const y = target.getBoundingClientRect().top + window.scrollY - 82;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+      stopSpeech();
+      updateNavUI();
+    }
+
+    function toggleDrawer(force) {
+      const open = typeof force === "boolean"
+        ? force
+        : !document.getElementById("toc-drawer").classList.contains("open");
+      document.getElementById("toc-drawer").classList.toggle("open", open);
+      document.getElementById("drawer-backdrop").classList.toggle("open", open);
+    }
+
+    function setTrack(track) {
+      currentTrack = track;
+      document.documentElement.dataset.track = track;
+      document.querySelectorAll(".track-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.setTrack === track);
+      });
+      // Sync flip card filter & quiz filter smoothly when choosing boy/girl
+      if (track === "boy" || track === "girl") {
+        setFlipFilter(track);
+        setQuizFilter(track);
+      } else {
+        setFlipFilter("all");
+        setQuizFilter("all");
+      }
+      const names = { all: "Tổng quan hai giới", boy: "Chế độ tập trung Bé Trai", girl: "Chế độ tập trung Bé Gái" };
+      showToast("✨ " + names[track]);
+    }
+
+    function selectTrackAndJump(track, slideIdx) {
+      setTrack(track);
+      goToSlide(slideIdx);
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.documentElement.dataset.mode = mode;
+      document.getElementById("mode-label").textContent = mode === "present" ? "Đọc dọc" : "Slide";
+      document.getElementById("btn-mode").classList.toggle("active", mode === "present");
+      if (mode === "present") {
+        slides.forEach((s, i) => s.classList.toggle("active-slide", i === currentSlideIdx));
+        document.querySelector("main").scrollTo({ top: 0 });
+        showToast("🎞️ Chế độ Thuyết trình Slide (dùng phím ← / →)");
+      } else {
+        showToast("📜 Chế độ Đọc cuộn dọc");
+      }
+      updateNavUI();
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      document.getElementById("btn-theme").textContent = next === "dark" ? "☀️" : "🌙";
+      persist({ theme: next });
+      showToast(next === "dark" ? "🌙 Giao diện tối" : "☀️ Giao diện sáng");
+    }
+
+    /* ============================================================
+       SLIDE 3: TIMELINE RENDER
+       ============================================================ */
+    function initTimeline() {
+      const ticks = document.getElementById("age-ticks");
+      ticks.innerHTML = "";
+      for (let a = 8; a <= 18; a++) {
+        const b = document.createElement("button");
+        b.textContent = a;
+        b.dataset.age = a;
+        b.onclick = () => {
+          document.getElementById("age-slider").value = a;
+          renderAge(a);
+        };
+        ticks.appendChild(b);
+      }
+      document.getElementById("age-slider").addEventListener("input", e => renderAge(Number(e.target.value)));
+      renderAge(12);
+    }
+
+    function renderAge(age) {
+      const d = AGE_DATA[age];
+      document.getElementById("age-display").textContent = `${age} tuổi`;
+      document.getElementById("age-school").textContent = d.school;
+      document.getElementById("age-stage-label").textContent = d.stage;
+      document.querySelectorAll(".age-num-inline").forEach(el => (el.textContent = age));
+      document.querySelectorAll("#age-ticks button").forEach(b => b.classList.toggle("current", Number(b.dataset.age) === age));
+
+      // Boy
+      document.getElementById("boy-phase-badge").textContent = d.boy.phase;
+      document.getElementById("boy-bio-pct").textContent = d.boy.bio + "%";
+      document.getElementById("boy-bio-bar").style.width = d.boy.bio + "%";
+      document.getElementById("boy-pfc-pct").textContent = d.boy.pfc + "%";
+      document.getElementById("boy-pfc-bar").style.width = d.boy.pfc + "%";
+      document.getElementById("boy-age-points").innerHTML = d.boy.points.map(p => `<li>${p}</li>`).join("");
+      document.getElementById("boy-age-tip").textContent = d.boy.tip;
+
+      // Girl
+      document.getElementById("girl-phase-badge").textContent = d.girl.phase;
+      document.getElementById("girl-bio-pct").textContent = d.girl.bio + "%";
+      document.getElementById("girl-bio-bar").style.width = d.girl.bio + "%";
+      document.getElementById("girl-pfc-pct").textContent = d.girl.pfc + "%";
+      document.getElementById("girl-pfc-bar").style.width = d.girl.pfc + "%";
+      document.getElementById("girl-age-points").innerHTML = d.girl.points.map(p => `<li>${p}</li>`).join("");
+      document.getElementById("girl-age-tip").textContent = d.girl.tip;
+    }
+
+    /* ============================================================
+       SLIDE 4: COMPARISON TABLE
+       ============================================================ */
+    function renderCompare(filter) {
+      const tbody = document.getElementById("compare-tbody");
+      const rows = filter === "all" ? COMPARE_ROWS : COMPARE_ROWS.filter(r => r.cat === filter);
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.label}</strong></td>
+          <td>${r.boy}</td>
+          <td>${r.girl}</td>
+        </tr>`).join("");
+    }
+
+    /* ============================================================
+       SLIDE 9: FLIP CARDS
+       ============================================================ */
+    function buildFlipCards() {
+      const grid = document.getElementById("flip-grid");
+      grid.innerHTML = FLIP_CARDS.map((c, idx) => `
+        <div class="flip-card" data-who="${c.who}" tabindex="0" role="button" aria-label="Lật thẻ ${idx + 1}">
+          <div class="flip-inner">
+            <div class="flip-face front">
+              <span class="flip-badge ${c.who === "both" ? "all" : c.who}">${c.tag}</span>
+              <div class="flip-quote">${c.quote}</div>
+              <div class="flip-hint">👆 Chạm để lật xem giải mã</div>
+            </div>
+            <div class="flip-face back">
+              <div>
+                <div class="flip-back-block">
+                  <strong class="txt-warn">💭 Điều con thực sự cảm thấy</strong>
+                  ${c.feel}
+                </div>
+                <div class="flip-back-block">
+                  <strong class="txt-ok">✅ Câu nên nói</strong>
+                  ${c.say}
+                </div>
+                <div class="flip-back-block" style="margin-bottom:0;">
+                  <strong class="txt-danger">⛔ Nên tránh</strong>
+                  ${c.avoid}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`).join("");
+
+      grid.querySelectorAll(".flip-card").forEach(card => {
+        card.addEventListener("click", () => card.classList.toggle("flipped"));
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            card.classList.toggle("flipped");
+          }
+        });
+      });
+    }
+
+    function setFlipFilter(filter) {
+      document.querySelectorAll("#flip-filter .tab-btn[data-flip-filter]").forEach(b => {
+        b.classList.toggle("active", b.dataset.flipFilter === filter);
+      });
+      document.querySelectorAll(".flip-card").forEach(c => {
+        const who = c.dataset.who;
+        const show = filter === "all" || who === filter || (filter !== "both" && who === "both");
+        c.classList.toggle("hidden-card", !show);
+      });
+    }
+
+    /* ============================================================
+       SLIDE 10: SCRIPTS
+       ============================================================ */
+    function initScripts() {
+      const tabs = document.getElementById("script-tabs");
+      tabs.innerHTML = SCRIPTS.map((s, i) =>
+        `<button class="tab-btn ${i === 0 ? "active" : ""}" data-script-idx="${i}">${s.label}</button>`
+      ).join("");
+      tabs.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          tabs.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderScript(Number(btn.dataset.scriptIdx));
+        };
+      });
+      renderScript(0);
+    }
+
+    function renderScript(idx) {
+      const s = SCRIPTS[idx];
+      const panel = document.getElementById("script-panel");
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+          <h3>${s.title}</h3>
+          <button class="btn btn-ghost no-print" id="btn-copy-script" style="padding:7px 12px; font-size:0.8rem;">📋 Sao chép kịch bản</button>
+        </div>
+        <div class="dialogue-bubble parent">
+          <span class="bubble-role">🌟 Câu mở lời tự nhiên (dùng chung)</span>
+          ${s.opener}
+        </div>
+        <div class="grid grid-2" style="gap:12px;">
+          <div class="dialogue-bubble boy" style="margin:4px 0;">
+            <span class="bubble-role txt-boy">♂️ Gợi ý riêng với Bé Trai</span>
+            ${s.boy}
+          </div>
+          <div class="dialogue-bubble girl" style="margin:4px 0;">
+            <span class="bubble-role txt-girl">♀️ Gợi ý riêng với Bé Gái</span>
+            ${s.girl}
+          </div>
+        </div>
+        <div class="dialogue-bubble avoid" style="margin-bottom:0;">
+          <span class="bubble-role txt-danger">⛔ Điều nên tránh</span>
+          ${s.avoid}
+        </div>`;
+
+      document.getElementById("btn-copy-script").onclick = () => {
+        const txt = `[${s.title}]\n• Mở lời: ${s.opener}\n• Bé Trai: ${s.boy}\n• Bé Gái: ${s.girl}\n• Tránh: ${s.avoid}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast("📋 Đã sao chép kịch bản!"));
+        } else {
+          showToast("Không hỗ trợ sao chép tự động trên trình duyệt này.");
+        }
+      };
+    }
+
+    /* ============================================================
+       SLIDE 11: INTERACTIVE QUIZ
+       ============================================================ */
+    function getFilteredQuiz() {
+      return QUIZ_DATA.map((q, origIdx) => ({ ...q, origIdx }))
+        .filter(q => quizFilter === "all" || q.who === quizFilter);
+    }
+
+    function setQuizFilter(f) {
+      quizFilter = f;
+      quizIndex = 0;
+      document.querySelectorAll("#quiz-filter .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.qf === f));
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const answeredKeys = Object.keys(quizAnswered);
+      const correctCount = answeredKeys.reduce((sum, k) => {
+        const q = QUIZ_DATA[Number(k)];
+        const choice = quizAnswered[k];
+        return sum + (q.options[choice].score || 0);
+      }, 0);
+      document.getElementById("quiz-score").textContent =
+        `Điểm: ${correctCount} / ${answeredKeys.length} đã trả lời`;
+    }
+
+    function renderQuiz() {
+      const list = getFilteredQuiz();
+      if (!list.length) return;
+      quizIndex = Math.max(0, Math.min(list.length - 1, quizIndex));
+      const item = list[quizIndex];
+      const chosen = quizAnswered[item.origIdx];
+      const hasAnswered = typeof chosen === "number";
+
+      const card = document.getElementById("quiz-card");
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <span class="flip-badge ${item.who}">${item.tag}</span>
+          <span class="muted">Tình huống ${quizIndex + 1} / ${list.length}</span>
+        </div>
+        <h3 style="font-size:1.1rem; line-height:1.45;">${item.question}</h3>
+        <div class="quiz-options">
+          ${item.options.map((opt, idx) => {
+            let cls = "quiz-opt";
+            if (hasAnswered) {
+              if (opt.type === "correct") cls += " correct";
+              else if (idx === chosen) cls += " " + opt.type;
+            }
+            return `<button class="${cls}" data-opt="${idx}" ${hasAnswered ? "disabled" : ""}><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt.text}</button>`;
+          }).join("")}
+        </div>
+        <div class="quiz-feedback ${hasAnswered ? "show" : ""}">
+          <strong>${hasAnswered && item.options[chosen].score ? "✅ Phản xạ tuyệt vời!" : "💡 Phân tích sư phạm:"}</strong>
+          ${item.explain}
+        </div>
+        <div class="quiz-nav">
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="q-prev" ${quizIndex === 0 ? "disabled" : ""} style="padding:8px 14px; font-size:0.84rem;">← Tình huống trước</button>
+            <button class="btn btn-primary" id="q-next" ${quizIndex === list.length - 1 ? "disabled" : ""} style="padding:8px 14px; font-size:0.84rem;">Tình huống tiếp →</button>
+          </div>
+          <button class="btn btn-ghost" id="q-reset" style="padding:8px 13px; font-size:0.8rem;">↻ Làm lại quiz</button>
+        </div>`;
+
+      card.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.onclick = () => {
+          quizAnswered[item.origIdx] = Number(btn.dataset.opt);
+          updateQuizScore();
+          renderQuiz();
+        };
+      });
+      document.getElementById("q-prev").onclick = () => { quizIndex--; renderQuiz(); };
+      document.getElementById("q-next").onclick = () => { quizIndex++; renderQuiz(); };
+      document.getElementById("q-reset").onclick = () => {
+        quizAnswered = {};
+        quizIndex = 0;
+        updateQuizScore();
+        renderQuiz();
+        showToast("↻ Đã làm mới bài thực hành.");
+      };
+      updateQuizScore();
+    }
+
+    /* ============================================================
+       SLIDE 12: CHECKLIST & NOTES
+       ============================================================ */
+    function renderChecklistItems() {
+      const checks = saved.checks || {};
+      const grid = document.getElementById("checklist-grid");
+      grid.innerHTML = CHECKLIST_GROUPS.map(g => `
+        <div class="card check-group">
+          <h4 class="${g.cls}">${g.title}</h4>
+          ${g.items.map(it => {
+            const on = !!checks[it.id];
+            return `
+              <label class="check-item ${on ? "checked" : ""}">
+                <input type="checkbox" data-cid="${it.id}" ${on ? "checked" : ""} />
+                <span>${it.text}</span>
+              </label>`;
+          }).join("")}
+        </div>`).join("");
+
+      grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          const map = saved.checks || {};
+          map[cb.dataset.cid] = cb.checked;
+          cb.closest(".check-item").classList.toggle("checked", cb.checked);
+          persist({ checks: map });
+          updateChecklistProgress();
+        });
+      });
+      updateChecklistProgress();
+    }
+
+    function initChecklist() {
+      renderChecklistItems();
+
+      const notesEl = document.getElementById("parent-notes");
+      notesEl.value = saved.notes || "";
+      let saveTimer;
+      notesEl.addEventListener("input", () => {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          persist({ notes: notesEl.value });
+          document.getElementById("notes-status").textContent = "Đã tự động lưu lúc " + new Date().toLocaleTimeString("vi-VN");
+        }, 350);
+      });
+
+      document.getElementById("btn-reset-checks").onclick = () => {
+        persist({ checks: {} });
+        renderChecklistItems();
+        showToast("Đã đặt lại checklist.");
+      };
+
+      document.getElementById("btn-export-notes").onclick = () => {
+        const blob = new Blob([notesEl.value || "Chưa có ghi chú."], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ghi-chu-dong-hanh-tuoi-day-thi.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("💾 Đã tải file ghi chú!");
+      };
+    }
+
+    function updateChecklistProgress() {
+      const checks = saved.checks || {};
+      const total = CHECKLIST_GROUPS.reduce((s, g) => s + g.items.length, 0);
+      const done = CHECKLIST_GROUPS.reduce((s, g) => s + g.items.filter(it => checks[it.id]).length, 0);
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const circumference = 2 * Math.PI * 26;
+      document.getElementById("ring-progress").style.strokeDashoffset = circumference * (1 - pct / 100);
+      document.getElementById("ring-text").textContent = pct + "%";
+      document.getElementById("checklist-summary").textContent =
+        `Đã hoàn thành ${done}/${total} việc thực hành. Thay đổi nhỏ mỗi ngày tạo nên sự gắn kết lớn!`;
+    }
+
+    /* ============================================================
+       TEXT-TO-SPEECH (VIETNAMESE WEB SPEECH)
+       ============================================================ */
+    let speaking = false;
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById("btn-speak").classList.remove("active");
+    }
+
+    function toggleSpeech() {
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt không hỗ trợ đọc giọng nói.");
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        showToast("🔇 Đã dừng đọc");
+        return;
+      }
+      const s = slides[currentSlideIdx];
+      const text = (s.innerText || "").replace(/\s+/g, " ").trim().slice(0, 1800);
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "vi-VN";
+      utter.rate = 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("vi"));
+      if (viVoice) utter.voice = viVoice;
+      utter.onend = () => stopSpeech();
+      utter.onerror = () => stopSpeech();
+      speaking = true;
+      document.getElementById("btn-speak").classList.add("active");
+      window.speechSynthesis.speak(utter);
+      showToast("🔊 Đang đọc chuyên đề " + (currentSlideIdx + 1));
+    }
+
+    /* ============================================================
+       3D TILT EFFECT & AMBIENT 4D PARTICLES CANVAS
+       ============================================================ */
+    function initTilt() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (window.matchMedia("(hover: none)").matches) return;
+      document.querySelectorAll(".tilt").forEach(el => {
+        el.addEventListener("mousemove", e => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          el.style.transform = `perspective(900px) rotateX(${(-py * 5.5).toFixed(2)}deg) rotateY(${(px * 5.5).toFixed(2)}deg) translateY(-2px)`;
+        });
+        el.addEventListener("mouseleave", () => {
+          el.style.transform = "";
+        });
+      });
+    }
+
+    function initCanvas() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("bg-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const dots = Array.from({ length: 42 }, () => ({
+        x: Math.random(), y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00025,
+        vy: (Math.random() - 0.5) * 0.00025,
+        r: Math.random() * 2 + 1.1
+      }));
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function colorForTrack() {
+        const light = document.documentElement.dataset.theme === "light";
+        if (currentTrack === "boy") return light ? "rgba(2,132,199,0.32)" : "rgba(56,189,248,0.45)";
+        if (currentTrack === "girl") return light ? "rgba(225,29,72,0.28)" : "rgba(251,113,133,0.42)";
+        return light ? "rgba(79,70,229,0.24)" : "rgba(129,140,248,0.38)";
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        const col = colorForTrack();
+        ctx.fillStyle = col;
+        ctx.strokeStyle = col;
+
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          d.x += d.vx; d.y += d.vy;
+          if (d.x < 0 || d.x > 1) d.vx *= -1;
+          if (d.y < 0 || d.y > 1) d.vy *= -1;
+          const x = d.x * w, y = d.y * h;
+          ctx.beginPath();
+          ctx.arc(x, y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          for (let j = i + 1; j < dots.length; j++) {
+            const d2 = dots[j];
+            const dx = (d.x - d2.x) * w, dy = (d.y - d2.y) * h;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 135) {
+              ctx.globalAlpha = (1 - dist / 135) * 0.25;
+              ctx.beginPath();
+              ctx.moveTo(x, y);
+              ctx.lineTo(d2.x * w, d2.y * h);
+              ctx.stroke();
+              ctx.globalAlpha = 1;
+            }
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ============================================================
+       SCROLL SPY & EVENT BINDINGS
+       ============================================================ */
+    function initScrollSpy() {
+      window.addEventListener("scroll", () => {
+        if (currentMode !== "scroll") return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+        document.getElementById("progress-bar").style.width = Math.min(100, Math.max(0, pct)) + "%";
+
+        let active = 0;
+        slides.forEach((s, i) => {
+          const r = s.getBoundingClientRect();
+          if (r.top <= 180) active = i;
+        });
+        if (active !== currentSlideIdx) {
+          currentSlideIdx = active;
+          updateNavUI();
+        }
+      }, { passive: true });
+    }
+
+    function bindEvents() {
+      document.getElementById("btn-toc").onclick = () => toggleDrawer(true);
+      document.getElementById("btn-toc-close").onclick = () => toggleDrawer(false);
+      document.getElementById("drawer-backdrop").onclick = () => toggleDrawer(false);
+      document.getElementById("btn-theme").onclick = toggleTheme;
+      document.getElementById("btn-mode").onclick = () => setMode(currentMode === "scroll" ? "present" : "scroll");
+      document.getElementById("btn-speak").onclick = toggleSpeech;
+      document.getElementById("btn-print").onclick = () => window.print();
+      document.getElementById("btn-prev").onclick = () => goToSlide(currentSlideIdx - 1);
+      document.getElementById("btn-next").onclick = () => goToSlide(currentSlideIdx + 1);
+      document.getElementById("btn-fullscreen").onclick = () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      };
+
+      document.querySelectorAll(".track-btn").forEach(btn => {
+        btn.onclick = () => setTrack(btn.dataset.setTrack);
+      });
+
+      document.querySelectorAll("#compare-tabs .tab-btn").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll("#compare-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderCompare(btn.dataset.cmp);
+        };
+      });
+
+      document.querySelectorAll("#flip-filter .tab-btn[data-flip-filter]").forEach(btn => {
+        btn.onclick = () => setFlipFilter(btn.dataset.flipFilter);
+      });
+
+      document.getElementById("btn-flip-all").onclick = () => {
+        allFlipped = !allFlipped;
+        document.querySelectorAll(".flip-card").forEach(c => c.classList.toggle("flipped", allFlipped));
+        document.getElementById("btn-flip-all").textContent = allFlipped ? "↺ Úp tất cả" : "↻ Lật tất cả";
+      };
+
+      document.querySelectorAll("#quiz-filter .tab-btn").forEach(btn => {
+        btn.onclick = () => setQuizFilter(btn.dataset.qf);
+      });
+
+      document.addEventListener("keydown", e => {
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+        if (e.key === "ArrowRight") goToSlide(currentSlideIdx + 1);
+        else if (e.key === "ArrowLeft") goToSlide(currentSlideIdx - 1);
+        else if (e.key.toLowerCase() === "m") toggleDrawer();
+        else if (e.key.toLowerCase() === "t") toggleTheme();
+        else if (e.key.toLowerCase() === "f") document.getElementById("btn-fullscreen").click();
+        else if (e.key === "Escape") toggleDrawer(false);
+      });
+    }
+
+    /* ============================================================
+       BOOTSTRAP
+       ============================================================ */
+    if (saved.theme) {
+      document.documentElement.dataset.theme = saved.theme;
+      document.getElementById("btn-theme").textContent = saved.theme === "dark" ? "☀️" : "🌙";
+    }
+    buildTOC();
+    initTimeline();
+    renderCompare("all");
+    buildFlipCards();
+    initScripts();
+    renderQuiz();
+    initChecklist();
+    initTilt();
+    initCanvas();
+    initScrollSpy();
+    bindEvents();
+    updateNavUI();
+  </script>
+</body>
+</html>
